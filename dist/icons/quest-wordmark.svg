@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="442" height="90" viewBox="0 0 442 90">
+  <defs>
+    <linearGradient id="gold" x1="0%" y1="0%" x2="0%" y2="100%" gradientUnits="objectBoundingBox">
+      <stop stop-color="#fff0bd"/>
+      <stop offset=".60" stop-color="#f0cf87"/>
+      <stop offset="1" stop-color="#c99853"/>
+    </linearGradient>
+    <g id="letters" fill-rule="evenodd">
+      <!-- The full-height initials clasp a line of hand-drawn small caps. -->
+      <path d="M4 11 15 17H30C43 17 49 23 49 31c0 7-5 12-13 14 11 2 17 8 17 17 0 10-10 17-25 17H10l5-6V22ZM26 23v19h4c7 0 10-5 10-10 0-6-4-9-11-9Zm0 25v25h5c8 0 12-5 12-12 0-8-5-13-13-13Z"/>
+      <path transform="translate(62)" d="M0 33h21l-6 6v34l6 6H0l6-6V39Z"/>
+      <path transform="translate(88)" d="M1 33h38l2 13-7-7h-9v34l6 6H10l6-6V39H7l-7 7Z"/>
+      <path transform="translate(143)" d="M6 12 16 17h24l-6 6v41c0 13-7 21-18 21C9 85 3 81 0 76l5-7 3 7c2 3 4 4 7 4 6 0 8-5 8-16V23l-7-2Z"/>
+      <path transform="translate(187)" d="M20 32c13 0 21 10 21 24s-8 24-21 24C8 80 0 71 0 56s8-24 20-24Zm0 6c-6 0-10 8-10 18s4 18 10 18c7 0 11-8 11-18s-4-18-11-18Z"/>
+      <path transform="translate(233)" d="M0 33h20l-5 6v25c0 7 3 10 9 10s10-4 10-11V39l-5-6h16l-5 6v24c0 11-6 17-17 17C11 80 6 74 6 64V39Z"/>
+      <path transform="translate(279)" d="M0 33h22c11 0 17 5 17 13 0 7-5 11-11 13l11 15 7 5H31L20 61h-5v12l6 6H0l6-6V39Zm15 6v16h5c6 0 9-3 9-8 0-6-3-8-9-8Z"/>
+      <path transform="translate(327)" d="M0 33h15l23 30V39l-5-6h16l-5 6v41h-5L12 44v29l6 6H0l6-6V39Z"/>
+      <path transform="translate(375)" d="M22 32h4l17 42 5 5H27l5-6-3-9H15l-4 9 5 6H0l5-6Zm0 13-5 13h10Z"/>
+      <path transform="translate(418)" d="M0 33h20l-5 6v34h9l9-8-3 14H0l6-6V39Z"/>
+    </g>
+  </defs>
+  <g transform="translate(5 0) scale(.956 1)">
+    <use href="#letters" transform="translate(0 2)" fill="#080b13" stroke="#080b13" stroke-width="2.7" stroke-linejoin="round"/>
+    <use href="#letters" fill="url(#gold)" stroke="#341f14" stroke-width=".75" stroke-linejoin="round"/>
+    <path d="m9 24-3 4 3 4 3-4Zm150 1-3 4 3 4 3-4Z" fill="#efce87"/>
+  </g>
+</svg>

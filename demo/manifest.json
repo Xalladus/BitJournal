@@ -1,0 +1,4479 @@
+{
+  "fictional": true,
+  "seed": 7312025,
+  "year": 2025,
+  "days": 365,
+  "dateRange": [
+    "2025-01-01",
+    "2025-12-31"
+  ],
+  "profiles": {
+    "me": "Player One (Demo)",
+    "companion": "Player Two (Demo)"
+  },
+  "notes": "Legacy profile keys are retained for importer compatibility. These are invented people, not the owner or any real household member.",
+  "entries": 3052,
+  "activeDates": 347,
+  "contacts": 6,
+  "activities": 50,
+  "profileEntries": {
+    "me": 1469,
+    "companion": 1583
+  },
+  "sceneExamples": {
+    "oak": {
+      "day": "2025-01-01",
+      "person": "me",
+      "scene": "oak",
+      "manual": false
+    },
+    "feast": {
+      "day": "2025-01-30",
+      "person": "me",
+      "scene": "feast",
+      "manual": false
+    },
+    "craft": {
+      "day": "2025-01-09",
+      "person": "companion",
+      "scene": "craft",
+      "manual": false
+    },
+    "market": {
+      "day": "2025-01-10",
+      "person": "companion",
+      "scene": "market",
+      "manual": false
+    },
+    "game": {
+      "day": "2025-01-05",
+      "person": "me",
+      "scene": "game",
+      "manual": false
+    },
+    "town": {
+      "day": "2025-01-06",
+      "person": "me",
+      "scene": "town",
+      "manual": false
+    },
+    "dance": {
+      "day": "2025-01-05",
+      "person": "companion",
+      "scene": "dance",
+      "manual": false
+    },
+    "walk": {
+      "day": "2025-01-21",
+      "person": "me",
+      "scene": "walk",
+      "manual": false
+    },
+    "dinner": {
+      "day": "2025-01-04",
+      "person": "companion",
+      "scene": "dinner",
+      "manual": false
+    },
+    "house": {
+      "day": "2025-01-02",
+      "person": "companion",
+      "scene": "house",
+      "manual": false
+    },
+    "training": {
+      "day": "2025-01-03",
+      "person": "me",
+      "scene": "training",
+      "manual": false
+    },
+    "reading": {
+      "day": "2025-01-04",
+      "person": "me",
+      "scene": "reading",
+      "manual": false
+    }
+  },
+  "scenes": [
+    {
+      "day": "2025-01-01",
+      "person": "me",
+      "scene": "oak",
+      "manual": false
+    },
+    {
+      "day": "2025-01-01",
+      "person": "companion",
+      "scene": "oak",
+      "manual": false
+    },
+    {
+      "day": "2025-01-02",
+      "person": "me",
+      "scene": "oak",
+      "manual": false
+    },
+    {
+      "day": "2025-01-02",
+      "person": "companion",
+      "scene": "house",
+      "manual": false
+    },
+    {
+      "day": "2025-01-03",
+      "person": "me",
+      "scene": "training",
+      "manual": false
+    },
+    {
+      "day": "2025-01-03",
+      "person": "companion",
+      "scene": "oak",
+      "manual": false
+    },
+    {
+      "day": "2025-01-04",
+      "person": "me",
+      "scene": "reading",
+      "manual": false
+    },
+    {
+      "day": "2025-01-04",
+      "person": "companion",
+      "scene": "dinner",
+      "manual": false
+    },
+    {
+      "day": "2025-01-05",
+      "person": "me",
+      "scene": "game",
+      "manual": false
+    },
+    {
+      "day": "2025-01-05",
+      "person": "companion",
+      "scene": "dance",
+      "manual": false
+    },
+    {
+      "day": "2025-01-06",
+      "person": "me",
+      "scene": "town",
+      "manual": false
+    },
+    {
+      "day": "2025-01-06",
+      "person": "companion",
+      "scene": "training",
+      "manual": false
+    },
+    {
+      "day": "2025-01-07",
+      "person": "me",
+      "scene": "house",
+      "manual": false
+    },
+    {
+      "day": "2025-01-07",
+      "person": "companion",
+      "scene": "house",
+      "manual": false
+    },
+    {
+      "day": "2025-01-08",
+      "person": "me",
+      "scene": "house",
+      "manual": false
+    },
+    {
+      "day": "2025-01-08",
+      "person": "companion",
+      "scene": "training",
+      "manual": false
+    },
+    {
+      "day": "2025-01-09",
+      "person": "me",
+      "scene": "house",
+      "manual": false
+    },
+    {
+      "day": "2025-01-09",
+      "person": "companion",
+      "scene": "craft",
+      "manual": false
+    },
+    {
+      "day": "2025-01-10",
+      "person": "me",
+      "scene": "dance",
+      "manual": false
+    },
+    {
+      "day": "2025-01-10",
+      "person": "companion",
+      "scene": "market",
+      "manual": false
+    },
+    {
+      "day": "2025-01-11",
+      "person": "me",
+      "scene": "training",
+      "manual": false
+    },
+    {
+      "day": "2025-01-11",
+      "person": "companion",
+      "scene": "training",
+      "manual": false
+    },
+    {
+      "day": "2025-01-12",
+      "person": "me",
+      "scene": "house",
+      "manual": false
+    },
+    {
+      "day": "2025-01-12",
+      "person": "companion",
+      "scene": "reading",
+      "manual": false
+    },
+    {
+      "day": "2025-01-13",
+      "person": "me",
+      "scene": "oak",
+      "manual": false
+    },
+    {
+      "day": "2025-01-13",
+      "person": "companion",
+      "scene": "game",
+      "manual": false
+    },
+    {
+      "day": "2025-01-14",
+      "person": "me",
+      "scene": "house",
+      "manual": false
+    },
+    {
+      "day": "2025-01-14",
+      "person": "companion",
+      "scene": "house",
+      "manual": false
+    },
+    {
+      "day": "2025-01-15",
+      "person": "me",
+      "scene": "market",
+      "manual": false
+    },
+    {
+      "day": "2025-01-15",
+      "person": "companion",
+      "scene": "house",
+      "manual": false
+    },
+    {
+      "day": "2025-01-16",
+      "person": "me",
+      "scene": "training",
+      "manual": false
+    },
+    {
+      "day": "2025-01-16",
+      "person": "companion",
+      "scene": "oak",
+      "manual": false
+    },
+    {
+      "day": "2025-01-17",
+      "person": "me",
+      "scene": "reading",
+      "manual": false
+    },
+    {
+      "day": "2025-01-17",
+      "person": "companion",
+      "scene": "dinner",
+      "manual": false
+    },
+    {
+      "day": "2025-01-18",
+      "person": "me",
+      "scene": "game",
+      "manual": false
+    },
+    {
+      "day": "2025-01-18",
+      "person": "companion",
+      "scene": "dance",
+      "manual": false
+    },
+    {
+      "day": "2025-01-19",
+      "person": "me",
+      "scene": "town",
+      "manual": false
+    },
+    {
+      "day": "2025-01-19",
+      "person": "companion",
+      "scene": "training",
+      "manual": false
+    },
+    {
+      "day": "2025-01-20",
+      "person": "me",
+      "scene": "house",
+      "manual": false
+    },
+    {
+      "day": "2025-01-20",
+      "person": "companion",
+      "scene": "training",
+      "manual": false
+    },
+    {
+      "day": "2025-01-21",
+      "person": "me",
+      "scene": "walk",
+      "manual": false
+    },
+    {
+      "day": "2025-01-21",
+      "person": "companion",
+      "scene": "training",
+      "manual": false
+    },
+    {
+      "day": "2025-01-22",
+      "person": "me",
+      "scene": "dinner",
+      "manual": false
+    },
+    {
+      "day": "2025-01-22",
+      "person": "companion",
+      "scene": "craft",
+      "manual": false
+    },
+    {
+      "day": "2025-01-23",
+      "person": "me",
+      "scene": "dance",
+      "manual": false
+    },
+    {
+      "day": "2025-01-23",
+      "person": "companion",
+      "scene": "market",
+      "manual": false
+    },
+    {
+      "day": "2025-01-24",
+      "person": "me",
+      "scene": "house",
+      "manual": false
+    },
+    {
+      "day": "2025-01-24",
+      "person": "companion",
+      "scene": "training",
+      "manual": false
+    },
+    {
+      "day": "2025-01-25",
+      "person": "me",
+      "scene": "house",
+      "manual": false
+    },
+    {
+      "day": "2025-01-25",
+      "person": "companion",
+      "scene": "oak",
+      "manual": false
+    },
+    {
+      "day": "2025-01-26",
+      "person": "me",
+      "scene": "training",
+      "manual": false
+    },
+    {
+      "day": "2025-01-26",
+      "person": "companion",
+      "scene": "game",
+      "manual": false
+    },
+    {
+      "day": "2025-01-27",
+      "person": "me",
+      "scene": "oak",
+      "manual": false
+    },
+    {
+      "day": "2025-01-27",
+      "person": "companion",
+      "scene": "house",
+      "manual": false
+    },
+    {
+      "day": "2025-01-28",
+      "person": "me",
+      "scene": "market",
+      "manual": false
+    },
+    {
+      "day": "2025-01-28",
+      "person": "companion",
+      "scene": "house",
+      "manual": false
+    },
+    {
+      "day": "2025-01-29",
+      "person": "me",
+      "scene": "oak",
+      "manual": false
+    },
+    {
+      "day": "2025-01-29",
+      "person": "companion",
+      "scene": "house",
+      "manual": false
+    },
+    {
+      "day": "2025-01-30",
+      "person": "me",
+      "scene": "feast",
+      "manual": false
+    },
+    {
+      "day": "2025-01-30",
+      "person": "companion",
+      "scene": "dinner",
+      "manual": false
+    },
+    {
+      "day": "2025-01-31",
+      "person": "me",
+      "scene": "oak",
+      "manual": false
+    },
+    {
+      "day": "2025-01-31",
+      "person": "companion",
+      "scene": "dance",
+      "manual": false
+    },
+    {
+      "day": "2025-02-01",
+      "person": "me",
+      "scene": "town",
+      "manual": false
+    },
+    {
+      "day": "2025-02-01",
+      "person": "companion",
+      "scene": "house",
+      "manual": false
+    },
+    {
+      "day": "2025-02-02",
+      "person": "me",
+      "scene": "house",
+      "manual": false
+    },
+    {
+      "day": "2025-02-02",
+      "person": "companion",
+      "scene": "house",
+      "manual": false
+    },
+    {
+      "day": "2025-02-03",
+      "person": "me",
+      "scene": "walk",
+      "manual": false
+    },
+    {
+      "day": "2025-02-03",
+      "person": "companion",
+      "scene": "training",
+      "manual": false
+    },
+    {
+      "day": "2025-02-04",
+      "person": "me",
+      "scene": "dinner",
+      "manual": false
+    },
+    {
+      "day": "2025-02-04",
+      "person": "companion",
+      "scene": "craft",
+      "manual": false
+    },
+    {
+      "day": "2025-02-05",
+      "person": "me",
+      "scene": "house",
+      "manual": false
+    },
+    {
+      "day": "2025-02-05",
+      "person": "companion",
+      "scene": "market",
+      "manual": false
+    },
+    {
+      "day": "2025-02-06",
+      "person": "me",
+      "scene": "house",
+      "manual": false
+    },
+    {
+      "day": "2025-02-06",
+      "person": "companion",
+      "scene": "house",
+      "manual": false
+    },
+    {
+      "day": "2025-02-07",
+      "person": "me",
+      "scene": "training",
+      "manual": false
+    },
+    {
+      "day": "2025-02-07",
+      "person": "companion",
+      "scene": "reading",
+      "manual": false
+    },
+    {
+      "day": "2025-02-08",
+      "person": "me",
+      "scene": "house",
+      "manual": false
+    },
+    {
+      "day": "2025-02-08",
+      "person": "companion",
+      "scene": "game",
+      "manual": false
+    },
+    {
+      "day": "2025-02-09",
+      "person": "me",
+      "scene": "oak",
+      "manual": false
+    },
+    {
+      "day": "2025-02-09",
+      "person": "companion",
+      "scene": "town",
+      "manual": false
+    },
+    {
+      "day": "2025-02-10",
+      "person": "me",
+      "scene": "oak",
+      "manual": false
+    },
+    {
+      "day": "2025-02-10",
+      "person": "companion",
+      "scene": "oak",
+      "manual": false
+    },
+    {
+      "day": "2025-02-11",
+      "person": "me",
+      "scene": "training",
+      "manual": false
+    },
+    {
+      "day": "2025-02-11",
+      "person": "companion",
+      "scene": "oak",
+      "manual": false
+    },
+    {
+      "day": "2025-02-12",
+      "person": "me",
+      "scene": "reading",
+      "manual": false
+    },
+    {
+      "day": "2025-02-12",
+      "person": "companion",
+      "scene": "dinner",
+      "manual": false
+    },
+    {
+      "day": "2025-02-13",
+      "person": "me",
+      "scene": "house",
+      "manual": false
+    },
+    {
+      "day": "2025-02-13",
+      "person": "companion",
+      "scene": "house",
+      "manual": false
+    },
+    {
+      "day": "2025-02-14",
+      "person": "me",
+      "scene": "town",
+      "manual": false
+    },
+    {
+      "day": "2025-02-14",
+      "person": "companion",
+      "scene": "house",
+      "manual": false
+    },
+    {
+      "day": "2025-02-15",
+      "person": "me",
+      "scene": "house",
+      "manual": false
+    },
+    {
+      "day": "2025-02-15",
+      "person": "companion",
+      "scene": "training",
+      "manual": false
+    },
+    {
+      "day": "2025-02-16",
+      "person": "me",
+      "scene": "walk",
+      "manual": false
+    },
+    {
+      "day": "2025-02-16",
+      "person": "companion",
+      "scene": "house",
+      "manual": false
+    },
+    {
+      "day": "2025-02-17",
+      "person": "me",
+      "scene": "oak",
+      "manual": false
+    },
+    {
+      "day": "2025-02-17",
+      "person": "companion",
+      "scene": "oak",
+      "manual": false
+    },
+    {
+      "day": "2025-02-18",
+      "person": "me",
+      "scene": "oak",
+      "manual": false
+    },
+    {
+      "day": "2025-02-18",
+      "person": "companion",
+      "scene": "market",
+      "manual": false
+    },
+    {
+      "day": "2025-02-19",
+      "person": "me",
+      "scene": "oak",
+      "manual": false
+    },
+    {
+      "day": "2025-02-19",
+      "person": "companion",
+      "scene": "house",
+      "manual": false
+    },
+    {
+      "day": "2025-02-20",
+      "person": "me",
+      "scene": "training",
+      "manual": false
+    },
+    {
+      "day": "2025-02-20",
+      "person": "companion",
+      "scene": "house",
+      "manual": false
+    },
+    {
+      "day": "2025-02-21",
+      "person": "me",
+      "scene": "house",
+      "manual": false
+    },
+    {
+      "day": "2025-02-21",
+      "person": "companion",
+      "scene": "game",
+      "manual": false
+    },
+    {
+      "day": "2025-02-22",
+      "person": "me",
+      "scene": "oak",
+      "manual": false
+    },
+    {
+      "day": "2025-02-22",
+      "person": "companion",
+      "scene": "town",
+      "manual": false
+    },
+    {
+      "day": "2025-02-23",
+      "person": "me",
+      "scene": "market",
+      "manual": false
+    },
+    {
+      "day": "2025-02-23",
+      "person": "companion",
+      "scene": "house",
+      "manual": false
+    },
+    {
+      "day": "2025-02-24",
+      "person": "me",
+      "scene": "house",
+      "manual": false
+    },
+    {
+      "day": "2025-02-24",
+      "person": "companion",
+      "scene": "walk",
+      "manual": false
+    },
+    {
+      "day": "2025-02-25",
+      "person": "me",
+      "scene": "reading",
+      "manual": false
+    },
+    {
+      "day": "2025-02-25",
+      "person": "companion",
+      "scene": "dinner",
+      "manual": false
+    },
+    {
+      "day": "2025-02-26",
+      "person": "me",
+      "scene": "oak",
+      "manual": false
+    },
+    {
+      "day": "2025-02-26",
+      "person": "companion",
+      "scene": "oak",
+      "manual": false
+    },
+    {
+      "day": "2025-02-27",
+      "person": "me",
+      "scene": "town",
+      "manual": false
+    },
+    {
+      "day": "2025-02-27",
+      "person": "companion",
+      "scene": "house",
+      "manual": false
+    },
+    {
+      "day": "2025-02-28",
+      "person": "me",
+      "scene": "house",
+      "manual": false
+    },
+    {
+      "day": "2025-02-28",
+      "person": "companion",
+      "scene": "oak",
+      "manual": false
+    },
+    {
+      "day": "2025-03-01",
+      "person": "me",
+      "scene": "house",
+      "manual": false
+    },
+    {
+      "day": "2025-03-01",
+      "person": "companion",
+      "scene": "feast",
+      "manual": false
+    },
+    {
+      "day": "2025-03-02",
+      "person": "me",
+      "scene": "dinner",
+      "manual": false
+    },
+    {
+      "day": "2025-03-02",
+      "person": "companion",
+      "scene": "craft",
+      "manual": false
+    },
+    {
+      "day": "2025-03-03",
+      "person": "me",
+      "scene": "dance",
+      "manual": false
+    },
+    {
+      "day": "2025-03-03",
+      "person": "companion",
+      "scene": "market",
+      "manual": false
+    },
+    {
+      "day": "2025-03-04",
+      "person": "me",
+      "scene": "oak",
+      "manual": false
+    },
+    {
+      "day": "2025-03-04",
+      "person": "companion",
+      "scene": "house",
+      "manual": false
+    },
+    {
+      "day": "2025-03-05",
+      "person": "me",
+      "scene": "house",
+      "manual": false
+    },
+    {
+      "day": "2025-03-05",
+      "person": "companion",
+      "scene": "reading",
+      "manual": false
+    },
+    {
+      "day": "2025-03-06",
+      "person": "me",
+      "scene": "house",
+      "manual": false
+    },
+    {
+      "day": "2025-03-06",
+      "person": "companion",
+      "scene": "house",
+      "manual": false
+    },
+    {
+      "day": "2025-03-07",
+      "person": "me",
+      "scene": "craft",
+      "manual": false
+    },
+    {
+      "day": "2025-03-07",
+      "person": "companion",
+      "scene": "town",
+      "manual": false
+    },
+    {
+      "day": "2025-03-08",
+      "person": "me",
+      "scene": "market",
+      "manual": false
+    },
+    {
+      "day": "2025-03-08",
+      "person": "companion",
+      "scene": "house",
+      "manual": false
+    },
+    {
+      "day": "2025-03-09",
+      "person": "me",
+      "scene": "training",
+      "manual": false
+    },
+    {
+      "day": "2025-03-09",
+      "person": "companion",
+      "scene": "walk",
+      "manual": false
+    },
+    {
+      "day": "2025-03-10",
+      "person": "me",
+      "scene": "oak",
+      "manual": false
+    },
+    {
+      "day": "2025-03-10",
+      "person": "companion",
+      "scene": "dinner",
+      "manual": false
+    },
+    {
+      "day": "2025-03-11",
+      "person": "me",
+      "scene": "oak",
+      "manual": false
+    },
+    {
+      "day": "2025-03-11",
+      "person": "companion",
+      "scene": "dance",
+      "manual": false
+    },
+    {
+      "day": "2025-03-12",
+      "person": "me",
+      "scene": "oak",
+      "manual": false
+    },
+    {
+      "day": "2025-03-12",
+      "person": "companion",
+      "scene": "house",
+      "manual": false
+    },
+    {
+      "day": "2025-03-13",
+      "person": "me",
+      "scene": "oak",
+      "manual": false
+    },
+    {
+      "day": "2025-03-13",
+      "person": "companion",
+      "scene": "house",
+      "manual": false
+    },
+    {
+      "day": "2025-03-14",
+      "person": "me",
+      "scene": "walk",
+      "manual": false
+    },
+    {
+      "day": "2025-03-14",
+      "person": "companion",
+      "scene": "training",
+      "manual": false
+    },
+    {
+      "day": "2025-03-15",
+      "person": "me",
+      "scene": "dinner",
+      "manual": false
+    },
+    {
+      "day": "2025-03-15",
+      "person": "companion",
+      "scene": "craft",
+      "manual": false
+    },
+    {
+      "day": "2025-03-16",
+      "person": "me",
+      "scene": "dance",
+      "manual": false
+    },
+    {
+      "day": "2025-03-16",
+      "person": "companion",
+      "scene": "market",
+      "manual": false
+    },
+    {
+      "day": "2025-03-17",
+      "person": "me",
+      "scene": "house",
+      "manual": false
+    },
+    {
+      "day": "2025-03-17",
+      "person": "companion",
+      "scene": "training",
+      "manual": false
+    },
+    {
+      "day": "2025-03-18",
+      "person": "me",
+      "scene": "house",
+      "manual": false
+    },
+    {
+      "day": "2025-03-18",
+      "person": "companion",
+      "scene": "oak",
+      "manual": false
+    },
+    {
+      "day": "2025-03-19",
+      "person": "me",
+      "scene": "house",
+      "manual": false
+    },
+    {
+      "day": "2025-03-19",
+      "person": "companion",
+      "scene": "game",
+      "manual": false
+    },
+    {
+      "day": "2025-03-20",
+      "person": "me",
+      "scene": "house",
+      "manual": false
+    },
+    {
+      "day": "2025-03-20",
+      "person": "companion",
+      "scene": "house",
+      "manual": false
+    },
+    {
+      "day": "2025-03-21",
+      "person": "me",
+      "scene": "market",
+      "manual": false
+    },
+    {
+      "day": "2025-03-21",
+      "person": "companion",
+      "scene": "house",
+      "manual": false
+    },
+    {
+      "day": "2025-03-22",
+      "person": "me",
+      "scene": "training",
+      "manual": false
+    },
+    {
+      "day": "2025-03-22",
+      "person": "companion",
+      "scene": "walk",
+      "manual": false
+    },
+    {
+      "day": "2025-03-23",
+      "person": "me",
+      "scene": "house",
+      "manual": false
+    },
+    {
+      "day": "2025-03-23",
+      "person": "companion",
+      "scene": "dinner",
+      "manual": false
+    },
+    {
+      "day": "2025-03-24",
+      "person": "me",
+      "scene": "game",
+      "manual": false
+    },
+    {
+      "day": "2025-03-24",
+      "person": "companion",
+      "scene": "dance",
+      "manual": false
+    },
+    {
+      "day": "2025-03-25",
+      "person": "me",
+      "scene": "house",
+      "manual": false
+    },
+    {
+      "day": "2025-03-25",
+      "person": "companion",
+      "scene": "training",
+      "manual": false
+    },
+    {
+      "day": "2025-03-26",
+      "person": "me",
+      "scene": "house",
+      "manual": false
+    },
+    {
+      "day": "2025-03-26",
+      "person": "companion",
+      "scene": "house",
+      "manual": false
+    },
+    {
+      "day": "2025-03-27",
+      "person": "me",
+      "scene": "house",
+      "manual": false
+    },
+    {
+      "day": "2025-03-27",
+      "person": "companion",
+      "scene": "house",
+      "manual": false
+    },
+    {
+      "day": "2025-03-28",
+      "person": "me",
+      "scene": "oak",
+      "manual": false
+    },
+    {
+      "day": "2025-03-28",
+      "person": "companion",
+      "scene": "oak",
+      "manual": false
+    },
+    {
+      "day": "2025-03-29",
+      "person": "me",
+      "scene": "dance",
+      "manual": false
+    },
+    {
+      "day": "2025-03-29",
+      "person": "companion",
+      "scene": "market",
+      "manual": false
+    },
+    {
+      "day": "2025-03-30",
+      "person": "me",
+      "scene": "house",
+      "manual": false
+    },
+    {
+      "day": "2025-03-30",
+      "person": "companion",
+      "scene": "house",
+      "manual": false
+    },
+    {
+      "day": "2025-03-31",
+      "person": "me",
+      "scene": "house",
+      "manual": false
+    },
+    {
+      "day": "2025-03-31",
+      "person": "companion",
+      "scene": "house",
+      "manual": false
+    },
+    {
+      "day": "2025-04-01",
+      "person": "me",
+      "scene": "oak",
+      "manual": false
+    },
+    {
+      "day": "2025-04-01",
+      "person": "companion",
+      "scene": "game",
+      "manual": false
+    },
+    {
+      "day": "2025-04-02",
+      "person": "me",
+      "scene": "craft",
+      "manual": false
+    },
+    {
+      "day": "2025-04-02",
+      "person": "companion",
+      "scene": "town",
+      "manual": false
+    },
+    {
+      "day": "2025-04-03",
+      "person": "me",
+      "scene": "market",
+      "manual": false
+    },
+    {
+      "day": "2025-04-03",
+      "person": "companion",
+      "scene": "house",
+      "manual": false
+    },
+    {
+      "day": "2025-04-04",
+      "person": "me",
+      "scene": "training",
+      "manual": false
+    },
+    {
+      "day": "2025-04-04",
+      "person": "companion",
+      "scene": "walk",
+      "manual": false
+    },
+    {
+      "day": "2025-04-05",
+      "person": "me",
+      "scene": "oak",
+      "manual": false
+    },
+    {
+      "day": "2025-04-05",
+      "person": "companion",
+      "scene": "oak",
+      "manual": false
+    },
+    {
+      "day": "2025-04-06",
+      "person": "me",
+      "scene": "game",
+      "manual": false
+    },
+    {
+      "day": "2025-04-06",
+      "person": "companion",
+      "scene": "dance",
+      "manual": false
+    },
+    {
+      "day": "2025-04-07",
+      "person": "me",
+      "scene": "house",
+      "manual": false
+    },
+    {
+      "day": "2025-04-07",
+      "person": "companion",
+      "scene": "training",
+      "manual": false
+    },
+    {
+      "day": "2025-04-08",
+      "person": "me",
+      "scene": "oak",
+      "manual": false
+    },
+    {
+      "day": "2025-04-08",
+      "person": "companion",
+      "scene": "house",
+      "manual": false
+    },
+    {
+      "day": "2025-04-09",
+      "person": "me",
+      "scene": "house",
+      "manual": false
+    },
+    {
+      "day": "2025-04-09",
+      "person": "companion",
+      "scene": "training",
+      "manual": false
+    },
+    {
+      "day": "2025-04-10",
+      "person": "me",
+      "scene": "dinner",
+      "manual": false
+    },
+    {
+      "day": "2025-04-10",
+      "person": "companion",
+      "scene": "house",
+      "manual": false
+    },
+    {
+      "day": "2025-04-11",
+      "person": "me",
+      "scene": "dance",
+      "manual": false
+    },
+    {
+      "day": "2025-04-11",
+      "person": "companion",
+      "scene": "market",
+      "manual": false
+    },
+    {
+      "day": "2025-04-12",
+      "person": "me",
+      "scene": "house",
+      "manual": false
+    },
+    {
+      "day": "2025-04-12",
+      "person": "companion",
+      "scene": "house",
+      "manual": false
+    },
+    {
+      "day": "2025-04-13",
+      "person": "me",
+      "scene": "house",
+      "manual": false
+    },
+    {
+      "day": "2025-04-13",
+      "person": "companion",
+      "scene": "reading",
+      "manual": false
+    },
+    {
+      "day": "2025-04-14",
+      "person": "me",
+      "scene": "training",
+      "manual": false
+    },
+    {
+      "day": "2025-04-14",
+      "person": "companion",
+      "scene": "game",
+      "manual": false
+    },
+    {
+      "day": "2025-04-15",
+      "person": "me",
+      "scene": "oak",
+      "manual": false
+    },
+    {
+      "day": "2025-04-15",
+      "person": "companion",
+      "scene": "oak",
+      "manual": false
+    },
+    {
+      "day": "2025-04-16",
+      "person": "me",
+      "scene": "market",
+      "manual": false
+    },
+    {
+      "day": "2025-04-16",
+      "person": "companion",
+      "scene": "house",
+      "manual": false
+    },
+    {
+      "day": "2025-04-17",
+      "person": "me",
+      "scene": "house",
+      "manual": false
+    },
+    {
+      "day": "2025-04-17",
+      "person": "companion",
+      "scene": "house",
+      "manual": false
+    },
+    {
+      "day": "2025-04-18",
+      "person": "me",
+      "scene": "reading",
+      "manual": false
+    },
+    {
+      "day": "2025-04-18",
+      "person": "companion",
+      "scene": "dinner",
+      "manual": false
+    },
+    {
+      "day": "2025-04-19",
+      "person": "me",
+      "scene": "house",
+      "manual": false
+    },
+    {
+      "day": "2025-04-19",
+      "person": "companion",
+      "scene": "dance",
+      "manual": false
+    },
+    {
+      "day": "2025-04-20",
+      "person": "me",
+      "scene": "town",
+      "manual": false
+    },
+    {
+      "day": "2025-04-20",
+      "person": "companion",
+      "scene": "house",
+      "manual": false
+    },
+    {
+      "day": "2025-04-21",
+      "person": "me",
+      "scene": "house",
+      "manual": false
+    },
+    {
+      "day": "2025-04-21",
+      "person": "companion",
+      "scene": "house",
+      "manual": false
+    },
+    {
+      "day": "2025-04-22",
+      "person": "me",
+      "scene": "oak",
+      "manual": false
+    },
+    {
+      "day": "2025-04-22",
+      "person": "companion",
+      "scene": "house",
+      "manual": false
+    },
+    {
+      "day": "2025-04-23",
+      "person": "me",
+      "scene": "oak",
+      "manual": false
+    },
+    {
+      "day": "2025-04-23",
+      "person": "companion",
+      "scene": "oak",
+      "manual": false
+    },
+    {
+      "day": "2025-04-24",
+      "person": "me",
+      "scene": "dance",
+      "manual": false
+    },
+    {
+      "day": "2025-04-24",
+      "person": "companion",
+      "scene": "market",
+      "manual": false
+    },
+    {
+      "day": "2025-04-25",
+      "person": "me",
+      "scene": "house",
+      "manual": false
+    },
+    {
+      "day": "2025-04-25",
+      "person": "companion",
+      "scene": "oak",
+      "manual": false
+    },
+    {
+      "day": "2025-04-26",
+      "person": "me",
+      "scene": "oak",
+      "manual": false
+    },
+    {
+      "day": "2025-04-26",
+      "person": "companion",
+      "scene": "reading",
+      "manual": false
+    },
+    {
+      "day": "2025-04-27",
+      "person": "me",
+      "scene": "house",
+      "manual": false
+    },
+    {
+      "day": "2025-04-27",
+      "person": "companion",
+      "scene": "game",
+      "manual": false
+    },
+    {
+      "day": "2025-04-28",
+      "person": "me",
+      "scene": "oak",
+      "manual": false
+    },
+    {
+      "day": "2025-04-28",
+      "person": "companion",
+      "scene": "town",
+      "manual": false
+    },
+    {
+      "day": "2025-04-29",
+      "person": "me",
+      "scene": "market",
+      "manual": false
+    },
+    {
+      "day": "2025-04-29",
+      "person": "companion",
+      "scene": "house",
+      "manual": false
+    },
+    {
+      "day": "2025-04-30",
+      "person": "me",
+      "scene": "oak",
+      "manual": false
+    },
+    {
+      "day": "2025-04-30",
+      "person": "companion",
+      "scene": "oak",
+      "manual": false
+    },
+    {
+      "day": "2025-05-01",
+      "person": "me",
+      "scene": "reading",
+      "manual": false
+    },
+    {
+      "day": "2025-05-01",
+      "person": "companion",
+      "scene": "house",
+      "manual": false
+    },
+    {
+      "day": "2025-05-02",
+      "person": "me",
+      "scene": "game",
+      "manual": false
+    },
+    {
+      "day": "2025-05-02",
+      "person": "companion",
+      "scene": "dance",
+      "manual": false
+    },
+    {
+      "day": "2025-05-03",
+      "person": "me",
+      "scene": "town",
+      "manual": false
+    },
+    {
+      "day": "2025-05-03",
+      "person": "companion",
+      "scene": "house",
+      "manual": false
+    },
+    {
+      "day": "2025-05-04",
+      "person": "me",
+      "scene": "house",
+      "manual": false
+    },
+    {
+      "day": "2025-05-04",
+      "person": "companion",
+      "scene": "training",
+      "manual": false
+    },
+    {
+      "day": "2025-05-05",
+      "person": "me",
+      "scene": "walk",
+      "manual": false
+    },
+    {
+      "day": "2025-05-05",
+      "person": "companion",
+      "scene": "training",
+      "manual": false
+    },
+    {
+      "day": "2025-05-06",
+      "person": "me",
+      "scene": "dinner",
+      "manual": false
+    },
+    {
+      "day": "2025-05-06",
+      "person": "companion",
+      "scene": "craft",
+      "manual": false
+    },
+    {
+      "day": "2025-05-07",
+      "person": "me",
+      "scene": "dance",
+      "manual": false
+    },
+    {
+      "day": "2025-05-07",
+      "person": "companion",
+      "scene": "market",
+      "manual": false
+    },
+    {
+      "day": "2025-05-08",
+      "person": "me",
+      "scene": "house",
+      "manual": false
+    },
+    {
+      "day": "2025-05-08",
+      "person": "companion",
+      "scene": "house",
+      "manual": false
+    },
+    {
+      "day": "2025-05-09",
+      "person": "me",
+      "scene": "house",
+      "manual": false
+    },
+    {
+      "day": "2025-05-09",
+      "person": "companion",
+      "scene": "house",
+      "manual": false
+    },
+    {
+      "day": "2025-05-10",
+      "person": "me",
+      "scene": "training",
+      "manual": false
+    },
+    {
+      "day": "2025-05-10",
+      "person": "companion",
+      "scene": "house",
+      "manual": false
+    },
+    {
+      "day": "2025-05-11",
+      "person": "me",
+      "scene": "craft",
+      "manual": false
+    },
+    {
+      "day": "2025-05-11",
+      "person": "companion",
+      "scene": "town",
+      "manual": false
+    },
+    {
+      "day": "2025-05-12",
+      "person": "me",
+      "scene": "market",
+      "manual": false
+    },
+    {
+      "day": "2025-05-12",
+      "person": "companion",
+      "scene": "house",
+      "manual": false
+    },
+    {
+      "day": "2025-05-13",
+      "person": "me",
+      "scene": "training",
+      "manual": false
+    },
+    {
+      "day": "2025-05-13",
+      "person": "companion",
+      "scene": "house",
+      "manual": false
+    },
+    {
+      "day": "2025-05-14",
+      "person": "me",
+      "scene": "house",
+      "manual": false
+    },
+    {
+      "day": "2025-05-14",
+      "person": "companion",
+      "scene": "dinner",
+      "manual": false
+    },
+    {
+      "day": "2025-05-15",
+      "person": "me",
+      "scene": "house",
+      "manual": false
+    },
+    {
+      "day": "2025-05-15",
+      "person": "companion",
+      "scene": "oak",
+      "manual": false
+    },
+    {
+      "day": "2025-05-16",
+      "person": "me",
+      "scene": "town",
+      "manual": false
+    },
+    {
+      "day": "2025-05-16",
+      "person": "companion",
+      "scene": "house",
+      "manual": false
+    },
+    {
+      "day": "2025-05-17",
+      "person": "me",
+      "scene": "house",
+      "manual": false
+    },
+    {
+      "day": "2025-05-17",
+      "person": "companion",
+      "scene": "training",
+      "manual": false
+    },
+    {
+      "day": "2025-05-18",
+      "person": "me",
+      "scene": "walk",
+      "manual": false
+    },
+    {
+      "day": "2025-05-18",
+      "person": "companion",
+      "scene": "oak",
+      "manual": false
+    },
+    {
+      "day": "2025-05-19",
+      "person": "me",
+      "scene": "dinner",
+      "manual": false
+    },
+    {
+      "day": "2025-05-19",
+      "person": "companion",
+      "scene": "craft",
+      "manual": false
+    },
+    {
+      "day": "2025-05-20",
+      "person": "me",
+      "scene": "dance",
+      "manual": false
+    },
+    {
+      "day": "2025-05-20",
+      "person": "companion",
+      "scene": "house",
+      "manual": false
+    },
+    {
+      "day": "2025-05-21",
+      "person": "me",
+      "scene": "house",
+      "manual": false
+    },
+    {
+      "day": "2025-05-21",
+      "person": "companion",
+      "scene": "training",
+      "manual": false
+    },
+    {
+      "day": "2025-05-22",
+      "person": "me",
+      "scene": "oak",
+      "manual": false
+    },
+    {
+      "day": "2025-05-22",
+      "person": "companion",
+      "scene": "oak",
+      "manual": false
+    },
+    {
+      "day": "2025-05-23",
+      "person": "me",
+      "scene": "oak",
+      "manual": false
+    },
+    {
+      "day": "2025-05-23",
+      "person": "companion",
+      "scene": "game",
+      "manual": false
+    },
+    {
+      "day": "2025-05-24",
+      "person": "me",
+      "scene": "oak",
+      "manual": false
+    },
+    {
+      "day": "2025-05-24",
+      "person": "companion",
+      "scene": "oak",
+      "manual": false
+    },
+    {
+      "day": "2025-05-25",
+      "person": "me",
+      "scene": "market",
+      "manual": false
+    },
+    {
+      "day": "2025-05-25",
+      "person": "companion",
+      "scene": "house",
+      "manual": false
+    },
+    {
+      "day": "2025-05-26",
+      "person": "me",
+      "scene": "feast",
+      "manual": false
+    },
+    {
+      "day": "2025-05-26",
+      "person": "companion",
+      "scene": "walk",
+      "manual": false
+    },
+    {
+      "day": "2025-05-27",
+      "person": "me",
+      "scene": "house",
+      "manual": false
+    },
+    {
+      "day": "2025-05-27",
+      "person": "companion",
+      "scene": "dinner",
+      "manual": false
+    },
+    {
+      "day": "2025-05-28",
+      "person": "me",
+      "scene": "house",
+      "manual": false
+    },
+    {
+      "day": "2025-05-28",
+      "person": "companion",
+      "scene": "dance",
+      "manual": false
+    },
+    {
+      "day": "2025-05-29",
+      "person": "me",
+      "scene": "house",
+      "manual": false
+    },
+    {
+      "day": "2025-05-29",
+      "person": "companion",
+      "scene": "house",
+      "manual": false
+    },
+    {
+      "day": "2025-05-30",
+      "person": "me",
+      "scene": "oak",
+      "manual": false
+    },
+    {
+      "day": "2025-05-30",
+      "person": "companion",
+      "scene": "training",
+      "manual": false
+    },
+    {
+      "day": "2025-05-31",
+      "person": "me",
+      "scene": "walk",
+      "manual": false
+    },
+    {
+      "day": "2025-05-31",
+      "person": "companion",
+      "scene": "training",
+      "manual": false
+    },
+    {
+      "day": "2025-06-01",
+      "person": "me",
+      "scene": "dinner",
+      "manual": false
+    },
+    {
+      "day": "2025-06-01",
+      "person": "companion",
+      "scene": "craft",
+      "manual": false
+    },
+    {
+      "day": "2025-06-02",
+      "person": "me",
+      "scene": "dance",
+      "manual": false
+    },
+    {
+      "day": "2025-06-02",
+      "person": "companion",
+      "scene": "oak",
+      "manual": false
+    },
+    {
+      "day": "2025-06-03",
+      "person": "me",
+      "scene": "house",
+      "manual": false
+    },
+    {
+      "day": "2025-06-03",
+      "person": "companion",
+      "scene": "house",
+      "manual": false
+    },
+    {
+      "day": "2025-06-04",
+      "person": "me",
+      "scene": "house",
+      "manual": false
+    },
+    {
+      "day": "2025-06-04",
+      "person": "companion",
+      "scene": "reading",
+      "manual": false
+    },
+    {
+      "day": "2025-06-05",
+      "person": "me",
+      "scene": "house",
+      "manual": false
+    },
+    {
+      "day": "2025-06-05",
+      "person": "companion",
+      "scene": "house",
+      "manual": false
+    },
+    {
+      "day": "2025-06-06",
+      "person": "me",
+      "scene": "craft",
+      "manual": false
+    },
+    {
+      "day": "2025-06-06",
+      "person": "companion",
+      "scene": "town",
+      "manual": false
+    },
+    {
+      "day": "2025-06-07",
+      "person": "me",
+      "scene": "market",
+      "manual": false
+    },
+    {
+      "day": "2025-06-07",
+      "person": "companion",
+      "scene": "house",
+      "manual": false
+    },
+    {
+      "day": "2025-06-08",
+      "person": "me",
+      "scene": "oak",
+      "manual": false
+    },
+    {
+      "day": "2025-06-08",
+      "person": "companion",
+      "scene": "house",
+      "manual": false
+    },
+    {
+      "day": "2025-06-09",
+      "person": "me",
+      "scene": "reading",
+      "manual": false
+    },
+    {
+      "day": "2025-06-09",
+      "person": "companion",
+      "scene": "dinner",
+      "manual": false
+    },
+    {
+      "day": "2025-06-10",
+      "person": "me",
+      "scene": "game",
+      "manual": false
+    },
+    {
+      "day": "2025-06-10",
+      "person": "companion",
+      "scene": "dance",
+      "manual": false
+    },
+    {
+      "day": "2025-06-11",
+      "person": "me",
+      "scene": "house",
+      "manual": false
+    },
+    {
+      "day": "2025-06-11",
+      "person": "companion",
+      "scene": "house",
+      "manual": false
+    },
+    {
+      "day": "2025-06-12",
+      "person": "me",
+      "scene": "house",
+      "manual": false
+    },
+    {
+      "day": "2025-06-12",
+      "person": "companion",
+      "scene": "house",
+      "manual": false
+    },
+    {
+      "day": "2025-06-13",
+      "person": "me",
+      "scene": "oak",
+      "manual": false
+    },
+    {
+      "day": "2025-06-13",
+      "person": "companion",
+      "scene": "training",
+      "manual": false
+    },
+    {
+      "day": "2025-06-14",
+      "person": "me",
+      "scene": "dinner",
+      "manual": false
+    },
+    {
+      "day": "2025-06-14",
+      "person": "companion",
+      "scene": "craft",
+      "manual": false
+    },
+    {
+      "day": "2025-06-15",
+      "person": "me",
+      "scene": "dance",
+      "manual": false
+    },
+    {
+      "day": "2025-06-15",
+      "person": "companion",
+      "scene": "market",
+      "manual": false
+    },
+    {
+      "day": "2025-06-16",
+      "person": "me",
+      "scene": "training",
+      "manual": false
+    },
+    {
+      "day": "2025-06-16",
+      "person": "companion",
+      "scene": "training",
+      "manual": false
+    },
+    {
+      "day": "2025-06-17",
+      "person": "me",
+      "scene": "training",
+      "manual": false
+    },
+    {
+      "day": "2025-06-17",
+      "person": "companion",
+      "scene": "house",
+      "manual": false
+    },
+    {
+      "day": "2025-06-18",
+      "person": "me",
+      "scene": "house",
+      "manual": false
+    },
+    {
+      "day": "2025-06-18",
+      "person": "companion",
+      "scene": "game",
+      "manual": false
+    },
+    {
+      "day": "2025-06-19",
+      "person": "me",
+      "scene": "oak",
+      "manual": false
+    },
+    {
+      "day": "2025-06-19",
+      "person": "companion",
+      "scene": "house",
+      "manual": false
+    },
+    {
+      "day": "2025-06-20",
+      "person": "me",
+      "scene": "market",
+      "manual": false
+    },
+    {
+      "day": "2025-06-20",
+      "person": "companion",
+      "scene": "house",
+      "manual": false
+    },
+    {
+      "day": "2025-06-21",
+      "person": "me",
+      "scene": "house",
+      "manual": false
+    },
+    {
+      "day": "2025-06-21",
+      "person": "companion",
+      "scene": "walk",
+      "manual": false
+    },
+    {
+      "day": "2025-06-22",
+      "person": "me",
+      "scene": "reading",
+      "manual": false
+    },
+    {
+      "day": "2025-06-22",
+      "person": "companion",
+      "scene": "dinner",
+      "manual": false
+    },
+    {
+      "day": "2025-06-23",
+      "person": "me",
+      "scene": "game",
+      "manual": false
+    },
+    {
+      "day": "2025-06-23",
+      "person": "companion",
+      "scene": "dance",
+      "manual": false
+    },
+    {
+      "day": "2025-06-24",
+      "person": "me",
+      "scene": "town",
+      "manual": false
+    },
+    {
+      "day": "2025-06-24",
+      "person": "companion",
+      "scene": "house",
+      "manual": false
+    },
+    {
+      "day": "2025-06-25",
+      "person": "me",
+      "scene": "house",
+      "manual": false
+    },
+    {
+      "day": "2025-06-25",
+      "person": "companion",
+      "scene": "feast",
+      "manual": false
+    },
+    {
+      "day": "2025-06-26",
+      "person": "me",
+      "scene": "walk",
+      "manual": false
+    },
+    {
+      "day": "2025-06-26",
+      "person": "companion",
+      "scene": "training",
+      "manual": false
+    },
+    {
+      "day": "2025-06-27",
+      "person": "me",
+      "scene": "dinner",
+      "manual": false
+    },
+    {
+      "day": "2025-06-27",
+      "person": "companion",
+      "scene": "craft",
+      "manual": false
+    },
+    {
+      "day": "2025-06-28",
+      "person": "me",
+      "scene": "dance",
+      "manual": false
+    },
+    {
+      "day": "2025-06-28",
+      "person": "companion",
+      "scene": "market",
+      "manual": false
+    },
+    {
+      "day": "2025-06-29",
+      "person": "me",
+      "scene": "house",
+      "manual": false
+    },
+    {
+      "day": "2025-06-29",
+      "person": "companion",
+      "scene": "training",
+      "manual": false
+    },
+    {
+      "day": "2025-06-30",
+      "person": "me",
+      "scene": "house",
+      "manual": false
+    },
+    {
+      "day": "2025-06-30",
+      "person": "companion",
+      "scene": "house",
+      "manual": false
+    },
+    {
+      "day": "2025-07-01",
+      "person": "me",
+      "scene": "house",
+      "manual": false
+    },
+    {
+      "day": "2025-07-01",
+      "person": "companion",
+      "scene": "house",
+      "manual": false
+    },
+    {
+      "day": "2025-07-02",
+      "person": "me",
+      "scene": "house",
+      "manual": false
+    },
+    {
+      "day": "2025-07-02",
+      "person": "companion",
+      "scene": "house",
+      "manual": false
+    },
+    {
+      "day": "2025-07-03",
+      "person": "me",
+      "scene": "market",
+      "manual": false
+    },
+    {
+      "day": "2025-07-03",
+      "person": "companion",
+      "scene": "house",
+      "manual": false
+    },
+    {
+      "day": "2025-07-04",
+      "person": "me",
+      "scene": "training",
+      "manual": false
+    },
+    {
+      "day": "2025-07-04",
+      "person": "companion",
+      "scene": "walk",
+      "manual": false
+    },
+    {
+      "day": "2025-07-05",
+      "person": "me",
+      "scene": "reading",
+      "manual": false
+    },
+    {
+      "day": "2025-07-05",
+      "person": "companion",
+      "scene": "dinner",
+      "manual": false
+    },
+    {
+      "day": "2025-07-06",
+      "person": "me",
+      "scene": "oak",
+      "manual": false
+    },
+    {
+      "day": "2025-07-06",
+      "person": "companion",
+      "scene": "oak",
+      "manual": false
+    },
+    {
+      "day": "2025-07-07",
+      "person": "me",
+      "scene": "town",
+      "manual": false
+    },
+    {
+      "day": "2025-07-07",
+      "person": "companion",
+      "scene": "training",
+      "manual": false
+    },
+    {
+      "day": "2025-07-08",
+      "person": "me",
+      "scene": "oak",
+      "manual": false
+    },
+    {
+      "day": "2025-07-08",
+      "person": "companion",
+      "scene": "oak",
+      "manual": false
+    },
+    {
+      "day": "2025-07-09",
+      "person": "me",
+      "scene": "house",
+      "manual": false
+    },
+    {
+      "day": "2025-07-09",
+      "person": "companion",
+      "scene": "house",
+      "manual": false
+    },
+    {
+      "day": "2025-07-10",
+      "person": "me",
+      "scene": "dinner",
+      "manual": false
+    },
+    {
+      "day": "2025-07-10",
+      "person": "companion",
+      "scene": "craft",
+      "manual": false
+    },
+    {
+      "day": "2025-07-11",
+      "person": "me",
+      "scene": "dance",
+      "manual": false
+    },
+    {
+      "day": "2025-07-11",
+      "person": "companion",
+      "scene": "market",
+      "manual": false
+    },
+    {
+      "day": "2025-07-12",
+      "person": "me",
+      "scene": "training",
+      "manual": false
+    },
+    {
+      "day": "2025-07-12",
+      "person": "companion",
+      "scene": "training",
+      "manual": false
+    },
+    {
+      "day": "2025-07-13",
+      "person": "me",
+      "scene": "house",
+      "manual": false
+    },
+    {
+      "day": "2025-07-13",
+      "person": "companion",
+      "scene": "reading",
+      "manual": false
+    },
+    {
+      "day": "2025-07-14",
+      "person": "me",
+      "scene": "training",
+      "manual": false
+    },
+    {
+      "day": "2025-07-14",
+      "person": "companion",
+      "scene": "game",
+      "manual": false
+    },
+    {
+      "day": "2025-07-15",
+      "person": "me",
+      "scene": "oak",
+      "manual": false
+    },
+    {
+      "day": "2025-07-15",
+      "person": "companion",
+      "scene": "town",
+      "manual": false
+    },
+    {
+      "day": "2025-07-16",
+      "person": "me",
+      "scene": "oak",
+      "manual": false
+    },
+    {
+      "day": "2025-07-16",
+      "person": "companion",
+      "scene": "house",
+      "manual": false
+    },
+    {
+      "day": "2025-07-17",
+      "person": "me",
+      "scene": "training",
+      "manual": false
+    },
+    {
+      "day": "2025-07-17",
+      "person": "companion",
+      "scene": "house",
+      "manual": false
+    },
+    {
+      "day": "2025-07-18",
+      "person": "me",
+      "scene": "reading",
+      "manual": false
+    },
+    {
+      "day": "2025-07-18",
+      "person": "companion",
+      "scene": "dinner",
+      "manual": false
+    },
+    {
+      "day": "2025-07-19",
+      "person": "me",
+      "scene": "house",
+      "manual": false
+    },
+    {
+      "day": "2025-07-19",
+      "person": "companion",
+      "scene": "dance",
+      "manual": false
+    },
+    {
+      "day": "2025-07-20",
+      "person": "me",
+      "scene": "oak",
+      "manual": false
+    },
+    {
+      "day": "2025-07-20",
+      "person": "companion",
+      "scene": "house",
+      "manual": false
+    },
+    {
+      "day": "2025-07-21",
+      "person": "me",
+      "scene": "house",
+      "manual": false
+    },
+    {
+      "day": "2025-07-21",
+      "person": "companion",
+      "scene": "training",
+      "manual": false
+    },
+    {
+      "day": "2025-07-22",
+      "person": "me",
+      "scene": "house",
+      "manual": false
+    },
+    {
+      "day": "2025-07-22",
+      "person": "companion",
+      "scene": "training",
+      "manual": false
+    },
+    {
+      "day": "2025-07-23",
+      "person": "me",
+      "scene": "dinner",
+      "manual": false
+    },
+    {
+      "day": "2025-07-23",
+      "person": "companion",
+      "scene": "oak",
+      "manual": false
+    },
+    {
+      "day": "2025-07-24",
+      "person": "me",
+      "scene": "dance",
+      "manual": false
+    },
+    {
+      "day": "2025-07-24",
+      "person": "companion",
+      "scene": "market",
+      "manual": false
+    },
+    {
+      "day": "2025-07-25",
+      "person": "me",
+      "scene": "house",
+      "manual": false
+    },
+    {
+      "day": "2025-07-25",
+      "person": "companion",
+      "scene": "training",
+      "manual": false
+    },
+    {
+      "day": "2025-07-26",
+      "person": "me",
+      "scene": "house",
+      "manual": false
+    },
+    {
+      "day": "2025-07-26",
+      "person": "companion",
+      "scene": "reading",
+      "manual": false
+    },
+    {
+      "day": "2025-07-27",
+      "person": "me",
+      "scene": "house",
+      "manual": false
+    },
+    {
+      "day": "2025-07-27",
+      "person": "companion",
+      "scene": "game",
+      "manual": false
+    },
+    {
+      "day": "2025-07-28",
+      "person": "me",
+      "scene": "craft",
+      "manual": false
+    },
+    {
+      "day": "2025-07-28",
+      "person": "companion",
+      "scene": "town",
+      "manual": false
+    },
+    {
+      "day": "2025-07-29",
+      "person": "me",
+      "scene": "market",
+      "manual": false
+    },
+    {
+      "day": "2025-07-29",
+      "person": "companion",
+      "scene": "house",
+      "manual": false
+    },
+    {
+      "day": "2025-07-30",
+      "person": "me",
+      "scene": "house",
+      "manual": false
+    },
+    {
+      "day": "2025-07-30",
+      "person": "companion",
+      "scene": "house",
+      "manual": false
+    },
+    {
+      "day": "2025-07-31",
+      "person": "me",
+      "scene": "reading",
+      "manual": false
+    },
+    {
+      "day": "2025-07-31",
+      "person": "companion",
+      "scene": "dinner",
+      "manual": false
+    },
+    {
+      "day": "2025-08-01",
+      "person": "me",
+      "scene": "game",
+      "manual": false
+    },
+    {
+      "day": "2025-08-01",
+      "person": "companion",
+      "scene": "dance",
+      "manual": false
+    },
+    {
+      "day": "2025-08-02",
+      "person": "me",
+      "scene": "town",
+      "manual": false
+    },
+    {
+      "day": "2025-08-02",
+      "person": "companion",
+      "scene": "house",
+      "manual": false
+    },
+    {
+      "day": "2025-08-03",
+      "person": "me",
+      "scene": "house",
+      "manual": false
+    },
+    {
+      "day": "2025-08-03",
+      "person": "companion",
+      "scene": "house",
+      "manual": false
+    },
+    {
+      "day": "2025-08-04",
+      "person": "me",
+      "scene": "walk",
+      "manual": false
+    },
+    {
+      "day": "2025-08-04",
+      "person": "companion",
+      "scene": "training",
+      "manual": false
+    },
+    {
+      "day": "2025-08-05",
+      "person": "me",
+      "scene": "dinner",
+      "manual": false
+    },
+    {
+      "day": "2025-08-05",
+      "person": "companion",
+      "scene": "craft",
+      "manual": false
+    },
+    {
+      "day": "2025-08-06",
+      "person": "me",
+      "scene": "dance",
+      "manual": false
+    },
+    {
+      "day": "2025-08-06",
+      "person": "companion",
+      "scene": "market",
+      "manual": false
+    },
+    {
+      "day": "2025-08-07",
+      "person": "me",
+      "scene": "house",
+      "manual": false
+    },
+    {
+      "day": "2025-08-07",
+      "person": "companion",
+      "scene": "house",
+      "manual": false
+    },
+    {
+      "day": "2025-08-08",
+      "person": "me",
+      "scene": "house",
+      "manual": false
+    },
+    {
+      "day": "2025-08-08",
+      "person": "companion",
+      "scene": "reading",
+      "manual": false
+    },
+    {
+      "day": "2025-08-09",
+      "person": "me",
+      "scene": "training",
+      "manual": false
+    },
+    {
+      "day": "2025-08-09",
+      "person": "companion",
+      "scene": "game",
+      "manual": false
+    },
+    {
+      "day": "2025-08-10",
+      "person": "me",
+      "scene": "craft",
+      "manual": false
+    },
+    {
+      "day": "2025-08-10",
+      "person": "companion",
+      "scene": "town",
+      "manual": false
+    },
+    {
+      "day": "2025-08-11",
+      "person": "me",
+      "scene": "market",
+      "manual": false
+    },
+    {
+      "day": "2025-08-11",
+      "person": "companion",
+      "scene": "house",
+      "manual": false
+    },
+    {
+      "day": "2025-08-12",
+      "person": "me",
+      "scene": "training",
+      "manual": false
+    },
+    {
+      "day": "2025-08-12",
+      "person": "companion",
+      "scene": "house",
+      "manual": false
+    },
+    {
+      "day": "2025-08-13",
+      "person": "me",
+      "scene": "house",
+      "manual": false
+    },
+    {
+      "day": "2025-08-13",
+      "person": "companion",
+      "scene": "dinner",
+      "manual": false
+    },
+    {
+      "day": "2025-08-14",
+      "person": "me",
+      "scene": "house",
+      "manual": false
+    },
+    {
+      "day": "2025-08-14",
+      "person": "companion",
+      "scene": "dance",
+      "manual": false
+    },
+    {
+      "day": "2025-08-15",
+      "person": "me",
+      "scene": "house",
+      "manual": false
+    },
+    {
+      "day": "2025-08-15",
+      "person": "companion",
+      "scene": "oak",
+      "manual": false
+    },
+    {
+      "day": "2025-08-16",
+      "person": "me",
+      "scene": "house",
+      "manual": false
+    },
+    {
+      "day": "2025-08-16",
+      "person": "companion",
+      "scene": "house",
+      "manual": false
+    },
+    {
+      "day": "2025-08-17",
+      "person": "me",
+      "scene": "walk",
+      "manual": false
+    },
+    {
+      "day": "2025-08-17",
+      "person": "companion",
+      "scene": "training",
+      "manual": false
+    },
+    {
+      "day": "2025-08-18",
+      "person": "me",
+      "scene": "dinner",
+      "manual": false
+    },
+    {
+      "day": "2025-08-18",
+      "person": "companion",
+      "scene": "craft",
+      "manual": false
+    },
+    {
+      "day": "2025-08-19",
+      "person": "me",
+      "scene": "dance",
+      "manual": false
+    },
+    {
+      "day": "2025-08-19",
+      "person": "companion",
+      "scene": "market",
+      "manual": false
+    },
+    {
+      "day": "2025-08-20",
+      "person": "me",
+      "scene": "house",
+      "manual": false
+    },
+    {
+      "day": "2025-08-20",
+      "person": "companion",
+      "scene": "training",
+      "manual": false
+    },
+    {
+      "day": "2025-08-21",
+      "person": "me",
+      "scene": "feast",
+      "manual": false
+    },
+    {
+      "day": "2025-08-21",
+      "person": "companion",
+      "scene": "oak",
+      "manual": false
+    },
+    {
+      "day": "2025-08-22",
+      "person": "me",
+      "scene": "oak",
+      "manual": false
+    },
+    {
+      "day": "2025-08-22",
+      "person": "companion",
+      "scene": "feast",
+      "manual": false
+    },
+    {
+      "day": "2025-08-23",
+      "person": "me",
+      "scene": "craft",
+      "manual": false
+    },
+    {
+      "day": "2025-08-23",
+      "person": "companion",
+      "scene": "town",
+      "manual": false
+    },
+    {
+      "day": "2025-08-24",
+      "person": "me",
+      "scene": "oak",
+      "manual": false
+    },
+    {
+      "day": "2025-08-24",
+      "person": "companion",
+      "scene": "oak",
+      "manual": false
+    },
+    {
+      "day": "2025-08-25",
+      "person": "me",
+      "scene": "training",
+      "manual": false
+    },
+    {
+      "day": "2025-08-25",
+      "person": "companion",
+      "scene": "walk",
+      "manual": false
+    },
+    {
+      "day": "2025-08-26",
+      "person": "me",
+      "scene": "reading",
+      "manual": false
+    },
+    {
+      "day": "2025-08-26",
+      "person": "companion",
+      "scene": "dinner",
+      "manual": false
+    },
+    {
+      "day": "2025-08-27",
+      "person": "me",
+      "scene": "house",
+      "manual": false
+    },
+    {
+      "day": "2025-08-27",
+      "person": "companion",
+      "scene": "dance",
+      "manual": false
+    },
+    {
+      "day": "2025-08-28",
+      "person": "me",
+      "scene": "house",
+      "manual": false
+    },
+    {
+      "day": "2025-08-28",
+      "person": "companion",
+      "scene": "house",
+      "manual": false
+    },
+    {
+      "day": "2025-08-29",
+      "person": "me",
+      "scene": "house",
+      "manual": false
+    },
+    {
+      "day": "2025-08-29",
+      "person": "companion",
+      "scene": "oak",
+      "manual": false
+    },
+    {
+      "day": "2025-08-30",
+      "person": "me",
+      "scene": "oak",
+      "manual": false
+    },
+    {
+      "day": "2025-08-30",
+      "person": "companion",
+      "scene": "training",
+      "manual": false
+    },
+    {
+      "day": "2025-08-31",
+      "person": "me",
+      "scene": "oak",
+      "manual": false
+    },
+    {
+      "day": "2025-08-31",
+      "person": "companion",
+      "scene": "craft",
+      "manual": false
+    },
+    {
+      "day": "2025-09-01",
+      "person": "me",
+      "scene": "dance",
+      "manual": false
+    },
+    {
+      "day": "2025-09-01",
+      "person": "companion",
+      "scene": "house",
+      "manual": false
+    },
+    {
+      "day": "2025-09-02",
+      "person": "me",
+      "scene": "oak",
+      "manual": false
+    },
+    {
+      "day": "2025-09-02",
+      "person": "companion",
+      "scene": "house",
+      "manual": false
+    },
+    {
+      "day": "2025-09-03",
+      "person": "me",
+      "scene": "house",
+      "manual": false
+    },
+    {
+      "day": "2025-09-03",
+      "person": "companion",
+      "scene": "house",
+      "manual": false
+    },
+    {
+      "day": "2025-09-04",
+      "person": "me",
+      "scene": "training",
+      "manual": false
+    },
+    {
+      "day": "2025-09-04",
+      "person": "companion",
+      "scene": "house",
+      "manual": false
+    },
+    {
+      "day": "2025-09-05",
+      "person": "me",
+      "scene": "craft",
+      "manual": false
+    },
+    {
+      "day": "2025-09-05",
+      "person": "companion",
+      "scene": "town",
+      "manual": false
+    },
+    {
+      "day": "2025-09-06",
+      "person": "me",
+      "scene": "market",
+      "manual": false
+    },
+    {
+      "day": "2025-09-06",
+      "person": "companion",
+      "scene": "house",
+      "manual": false
+    },
+    {
+      "day": "2025-09-07",
+      "person": "me",
+      "scene": "house",
+      "manual": false
+    },
+    {
+      "day": "2025-09-07",
+      "person": "companion",
+      "scene": "walk",
+      "manual": false
+    },
+    {
+      "day": "2025-09-08",
+      "person": "me",
+      "scene": "house",
+      "manual": false
+    },
+    {
+      "day": "2025-09-08",
+      "person": "companion",
+      "scene": "dinner",
+      "manual": false
+    },
+    {
+      "day": "2025-09-09",
+      "person": "me",
+      "scene": "game",
+      "manual": false
+    },
+    {
+      "day": "2025-09-09",
+      "person": "companion",
+      "scene": "dance",
+      "manual": false
+    },
+    {
+      "day": "2025-09-10",
+      "person": "me",
+      "scene": "house",
+      "manual": false
+    },
+    {
+      "day": "2025-09-10",
+      "person": "companion",
+      "scene": "oak",
+      "manual": false
+    },
+    {
+      "day": "2025-09-11",
+      "person": "me",
+      "scene": "house",
+      "manual": false
+    },
+    {
+      "day": "2025-09-11",
+      "person": "companion",
+      "scene": "house",
+      "manual": false
+    },
+    {
+      "day": "2025-09-12",
+      "person": "me",
+      "scene": "walk",
+      "manual": false
+    },
+    {
+      "day": "2025-09-12",
+      "person": "companion",
+      "scene": "training",
+      "manual": false
+    },
+    {
+      "day": "2025-09-13",
+      "person": "me",
+      "scene": "dinner",
+      "manual": false
+    },
+    {
+      "day": "2025-09-13",
+      "person": "companion",
+      "scene": "craft",
+      "manual": false
+    },
+    {
+      "day": "2025-09-14",
+      "person": "me",
+      "scene": "dance",
+      "manual": false
+    },
+    {
+      "day": "2025-09-14",
+      "person": "companion",
+      "scene": "oak",
+      "manual": false
+    },
+    {
+      "day": "2025-09-15",
+      "person": "me",
+      "scene": "oak",
+      "manual": false
+    },
+    {
+      "day": "2025-09-15",
+      "person": "companion",
+      "scene": "training",
+      "manual": false
+    },
+    {
+      "day": "2025-09-16",
+      "person": "me",
+      "scene": "house",
+      "manual": false
+    },
+    {
+      "day": "2025-09-16",
+      "person": "companion",
+      "scene": "reading",
+      "manual": false
+    },
+    {
+      "day": "2025-09-17",
+      "person": "me",
+      "scene": "training",
+      "manual": false
+    },
+    {
+      "day": "2025-09-17",
+      "person": "companion",
+      "scene": "game",
+      "manual": false
+    },
+    {
+      "day": "2025-09-18",
+      "person": "me",
+      "scene": "craft",
+      "manual": false
+    },
+    {
+      "day": "2025-09-18",
+      "person": "companion",
+      "scene": "house",
+      "manual": false
+    },
+    {
+      "day": "2025-09-19",
+      "person": "me",
+      "scene": "market",
+      "manual": false
+    },
+    {
+      "day": "2025-09-19",
+      "person": "companion",
+      "scene": "house",
+      "manual": false
+    },
+    {
+      "day": "2025-09-20",
+      "person": "me",
+      "scene": "training",
+      "manual": false
+    },
+    {
+      "day": "2025-09-20",
+      "person": "companion",
+      "scene": "feast",
+      "manual": false
+    },
+    {
+      "day": "2025-09-21",
+      "person": "me",
+      "scene": "house",
+      "manual": false
+    },
+    {
+      "day": "2025-09-21",
+      "person": "companion",
+      "scene": "dinner",
+      "manual": false
+    },
+    {
+      "day": "2025-09-22",
+      "person": "me",
+      "scene": "game",
+      "manual": false
+    },
+    {
+      "day": "2025-09-22",
+      "person": "companion",
+      "scene": "dance",
+      "manual": false
+    },
+    {
+      "day": "2025-09-23",
+      "person": "me",
+      "scene": "oak",
+      "manual": false
+    },
+    {
+      "day": "2025-09-23",
+      "person": "companion",
+      "scene": "oak",
+      "manual": false
+    },
+    {
+      "day": "2025-09-24",
+      "person": "me",
+      "scene": "house",
+      "manual": false
+    },
+    {
+      "day": "2025-09-24",
+      "person": "companion",
+      "scene": "house",
+      "manual": false
+    },
+    {
+      "day": "2025-09-25",
+      "person": "me",
+      "scene": "walk",
+      "manual": false
+    },
+    {
+      "day": "2025-09-25",
+      "person": "companion",
+      "scene": "house",
+      "manual": false
+    },
+    {
+      "day": "2025-09-26",
+      "person": "me",
+      "scene": "dinner",
+      "manual": false
+    },
+    {
+      "day": "2025-09-26",
+      "person": "companion",
+      "scene": "craft",
+      "manual": false
+    },
+    {
+      "day": "2025-09-27",
+      "person": "me",
+      "scene": "dance",
+      "manual": false
+    },
+    {
+      "day": "2025-09-27",
+      "person": "companion",
+      "scene": "market",
+      "manual": false
+    },
+    {
+      "day": "2025-09-28",
+      "person": "me",
+      "scene": "training",
+      "manual": false
+    },
+    {
+      "day": "2025-09-28",
+      "person": "companion",
+      "scene": "training",
+      "manual": false
+    },
+    {
+      "day": "2025-09-29",
+      "person": "me",
+      "scene": "house",
+      "manual": false
+    },
+    {
+      "day": "2025-09-29",
+      "person": "companion",
+      "scene": "reading",
+      "manual": false
+    },
+    {
+      "day": "2025-09-30",
+      "person": "me",
+      "scene": "training",
+      "manual": false
+    },
+    {
+      "day": "2025-09-30",
+      "person": "companion",
+      "scene": "game",
+      "manual": false
+    },
+    {
+      "day": "2025-10-01",
+      "person": "me",
+      "scene": "craft",
+      "manual": false
+    },
+    {
+      "day": "2025-10-01",
+      "person": "companion",
+      "scene": "house",
+      "manual": false
+    },
+    {
+      "day": "2025-10-02",
+      "person": "me",
+      "scene": "market",
+      "manual": false
+    },
+    {
+      "day": "2025-10-02",
+      "person": "companion",
+      "scene": "oak",
+      "manual": false
+    },
+    {
+      "day": "2025-10-03",
+      "person": "me",
+      "scene": "training",
+      "manual": false
+    },
+    {
+      "day": "2025-10-03",
+      "person": "companion",
+      "scene": "house",
+      "manual": false
+    },
+    {
+      "day": "2025-10-04",
+      "person": "me",
+      "scene": "reading",
+      "manual": false
+    },
+    {
+      "day": "2025-10-04",
+      "person": "companion",
+      "scene": "oak",
+      "manual": false
+    },
+    {
+      "day": "2025-10-05",
+      "person": "me",
+      "scene": "oak",
+      "manual": false
+    },
+    {
+      "day": "2025-10-05",
+      "person": "companion",
+      "scene": "dance",
+      "manual": false
+    },
+    {
+      "day": "2025-10-06",
+      "person": "me",
+      "scene": "town",
+      "manual": false
+    },
+    {
+      "day": "2025-10-06",
+      "person": "companion",
+      "scene": "house",
+      "manual": false
+    },
+    {
+      "day": "2025-10-07",
+      "person": "me",
+      "scene": "house",
+      "manual": false
+    },
+    {
+      "day": "2025-10-07",
+      "person": "companion",
+      "scene": "house",
+      "manual": false
+    },
+    {
+      "day": "2025-10-08",
+      "person": "me",
+      "scene": "house",
+      "manual": false
+    },
+    {
+      "day": "2025-10-08",
+      "person": "companion",
+      "scene": "training",
+      "manual": false
+    },
+    {
+      "day": "2025-10-09",
+      "person": "me",
+      "scene": "dinner",
+      "manual": false
+    },
+    {
+      "day": "2025-10-09",
+      "person": "companion",
+      "scene": "craft",
+      "manual": false
+    },
+    {
+      "day": "2025-10-10",
+      "person": "me",
+      "scene": "oak",
+      "manual": false
+    },
+    {
+      "day": "2025-10-10",
+      "person": "companion",
+      "scene": "oak",
+      "manual": false
+    },
+    {
+      "day": "2025-10-11",
+      "person": "me",
+      "scene": "training",
+      "manual": false
+    },
+    {
+      "day": "2025-10-11",
+      "person": "companion",
+      "scene": "training",
+      "manual": false
+    },
+    {
+      "day": "2025-10-12",
+      "person": "me",
+      "scene": "training",
+      "manual": false
+    },
+    {
+      "day": "2025-10-12",
+      "person": "companion",
+      "scene": "reading",
+      "manual": false
+    },
+    {
+      "day": "2025-10-13",
+      "person": "me",
+      "scene": "training",
+      "manual": false
+    },
+    {
+      "day": "2025-10-13",
+      "person": "companion",
+      "scene": "game",
+      "manual": false
+    },
+    {
+      "day": "2025-10-14",
+      "person": "me",
+      "scene": "house",
+      "manual": false
+    },
+    {
+      "day": "2025-10-14",
+      "person": "companion",
+      "scene": "town",
+      "manual": false
+    },
+    {
+      "day": "2025-10-15",
+      "person": "me",
+      "scene": "oak",
+      "manual": false
+    },
+    {
+      "day": "2025-10-15",
+      "person": "companion",
+      "scene": "house",
+      "manual": false
+    },
+    {
+      "day": "2025-10-16",
+      "person": "me",
+      "scene": "house",
+      "manual": false
+    },
+    {
+      "day": "2025-10-16",
+      "person": "companion",
+      "scene": "house",
+      "manual": false
+    },
+    {
+      "day": "2025-10-17",
+      "person": "me",
+      "scene": "reading",
+      "manual": false
+    },
+    {
+      "day": "2025-10-17",
+      "person": "companion",
+      "scene": "dinner",
+      "manual": false
+    },
+    {
+      "day": "2025-10-18",
+      "person": "me",
+      "scene": "feast",
+      "manual": false
+    },
+    {
+      "day": "2025-10-18",
+      "person": "companion",
+      "scene": "oak",
+      "manual": false
+    },
+    {
+      "day": "2025-10-19",
+      "person": "me",
+      "scene": "house",
+      "manual": false
+    },
+    {
+      "day": "2025-10-19",
+      "person": "companion",
+      "scene": "oak",
+      "manual": false
+    },
+    {
+      "day": "2025-10-20",
+      "person": "me",
+      "scene": "house",
+      "manual": false
+    },
+    {
+      "day": "2025-10-20",
+      "person": "companion",
+      "scene": "house",
+      "manual": false
+    },
+    {
+      "day": "2025-10-21",
+      "person": "me",
+      "scene": "oak",
+      "manual": false
+    },
+    {
+      "day": "2025-10-21",
+      "person": "companion",
+      "scene": "oak",
+      "manual": false
+    },
+    {
+      "day": "2025-10-22",
+      "person": "me",
+      "scene": "house",
+      "manual": false
+    },
+    {
+      "day": "2025-10-22",
+      "person": "companion",
+      "scene": "craft",
+      "manual": false
+    },
+    {
+      "day": "2025-10-23",
+      "person": "me",
+      "scene": "dance",
+      "manual": false
+    },
+    {
+      "day": "2025-10-23",
+      "person": "companion",
+      "scene": "market",
+      "manual": false
+    },
+    {
+      "day": "2025-10-24",
+      "person": "me",
+      "scene": "house",
+      "manual": false
+    },
+    {
+      "day": "2025-10-24",
+      "person": "companion",
+      "scene": "training",
+      "manual": false
+    },
+    {
+      "day": "2025-10-25",
+      "person": "me",
+      "scene": "house",
+      "manual": false
+    },
+    {
+      "day": "2025-10-25",
+      "person": "companion",
+      "scene": "reading",
+      "manual": false
+    },
+    {
+      "day": "2025-10-26",
+      "person": "me",
+      "scene": "training",
+      "manual": false
+    },
+    {
+      "day": "2025-10-26",
+      "person": "companion",
+      "scene": "house",
+      "manual": false
+    },
+    {
+      "day": "2025-10-27",
+      "person": "me",
+      "scene": "craft",
+      "manual": false
+    },
+    {
+      "day": "2025-10-27",
+      "person": "companion",
+      "scene": "town",
+      "manual": false
+    },
+    {
+      "day": "2025-10-28",
+      "person": "me",
+      "scene": "market",
+      "manual": false
+    },
+    {
+      "day": "2025-10-28",
+      "person": "companion",
+      "scene": "house",
+      "manual": false
+    },
+    {
+      "day": "2025-10-29",
+      "person": "me",
+      "scene": "oak",
+      "manual": false
+    },
+    {
+      "day": "2025-10-29",
+      "person": "companion",
+      "scene": "walk",
+      "manual": false
+    },
+    {
+      "day": "2025-10-30",
+      "person": "me",
+      "scene": "house",
+      "manual": false
+    },
+    {
+      "day": "2025-10-30",
+      "person": "companion",
+      "scene": "dinner",
+      "manual": false
+    },
+    {
+      "day": "2025-10-31",
+      "person": "me",
+      "scene": "game",
+      "manual": false
+    },
+    {
+      "day": "2025-10-31",
+      "person": "companion",
+      "scene": "dance",
+      "manual": false
+    },
+    {
+      "day": "2025-11-01",
+      "person": "me",
+      "scene": "house",
+      "manual": false
+    },
+    {
+      "day": "2025-11-01",
+      "person": "companion",
+      "scene": "house",
+      "manual": false
+    },
+    {
+      "day": "2025-11-02",
+      "person": "me",
+      "scene": "house",
+      "manual": false
+    },
+    {
+      "day": "2025-11-02",
+      "person": "companion",
+      "scene": "house",
+      "manual": false
+    },
+    {
+      "day": "2025-11-03",
+      "person": "me",
+      "scene": "walk",
+      "manual": false
+    },
+    {
+      "day": "2025-11-03",
+      "person": "companion",
+      "scene": "house",
+      "manual": false
+    },
+    {
+      "day": "2025-11-04",
+      "person": "me",
+      "scene": "dinner",
+      "manual": false
+    },
+    {
+      "day": "2025-11-04",
+      "person": "companion",
+      "scene": "craft",
+      "manual": false
+    },
+    {
+      "day": "2025-11-05",
+      "person": "me",
+      "scene": "house",
+      "manual": false
+    },
+    {
+      "day": "2025-11-05",
+      "person": "companion",
+      "scene": "market",
+      "manual": false
+    },
+    {
+      "day": "2025-11-06",
+      "person": "me",
+      "scene": "house",
+      "manual": false
+    },
+    {
+      "day": "2025-11-06",
+      "person": "companion",
+      "scene": "oak",
+      "manual": false
+    },
+    {
+      "day": "2025-11-07",
+      "person": "me",
+      "scene": "training",
+      "manual": false
+    },
+    {
+      "day": "2025-11-07",
+      "person": "companion",
+      "scene": "reading",
+      "manual": false
+    },
+    {
+      "day": "2025-11-08",
+      "person": "me",
+      "scene": "training",
+      "manual": false
+    },
+    {
+      "day": "2025-11-08",
+      "person": "companion",
+      "scene": "game",
+      "manual": false
+    },
+    {
+      "day": "2025-11-09",
+      "person": "me",
+      "scene": "craft",
+      "manual": false
+    },
+    {
+      "day": "2025-11-09",
+      "person": "companion",
+      "scene": "house",
+      "manual": false
+    },
+    {
+      "day": "2025-11-10",
+      "person": "me",
+      "scene": "market",
+      "manual": false
+    },
+    {
+      "day": "2025-11-10",
+      "person": "companion",
+      "scene": "house",
+      "manual": false
+    },
+    {
+      "day": "2025-11-11",
+      "person": "me",
+      "scene": "house",
+      "manual": false
+    },
+    {
+      "day": "2025-11-11",
+      "person": "companion",
+      "scene": "house",
+      "manual": false
+    },
+    {
+      "day": "2025-11-12",
+      "person": "me",
+      "scene": "reading",
+      "manual": false
+    },
+    {
+      "day": "2025-11-12",
+      "person": "companion",
+      "scene": "dinner",
+      "manual": false
+    },
+    {
+      "day": "2025-11-13",
+      "person": "me",
+      "scene": "game",
+      "manual": false
+    },
+    {
+      "day": "2025-11-13",
+      "person": "companion",
+      "scene": "dance",
+      "manual": false
+    },
+    {
+      "day": "2025-11-14",
+      "person": "me",
+      "scene": "town",
+      "manual": false
+    },
+    {
+      "day": "2025-11-14",
+      "person": "companion",
+      "scene": "training",
+      "manual": false
+    },
+    {
+      "day": "2025-11-15",
+      "person": "me",
+      "scene": "house",
+      "manual": false
+    },
+    {
+      "day": "2025-11-15",
+      "person": "companion",
+      "scene": "training",
+      "manual": false
+    },
+    {
+      "day": "2025-11-16",
+      "person": "me",
+      "scene": "training",
+      "manual": false
+    },
+    {
+      "day": "2025-11-16",
+      "person": "companion",
+      "scene": "house",
+      "manual": false
+    },
+    {
+      "day": "2025-11-17",
+      "person": "me",
+      "scene": "dinner",
+      "manual": false
+    },
+    {
+      "day": "2025-11-17",
+      "person": "companion",
+      "scene": "craft",
+      "manual": false
+    },
+    {
+      "day": "2025-11-18",
+      "person": "me",
+      "scene": "dance",
+      "manual": true
+    },
+    {
+      "day": "2025-11-18",
+      "person": "companion",
+      "scene": "house",
+      "manual": false
+    },
+    {
+      "day": "2025-11-19",
+      "person": "me",
+      "scene": "house",
+      "manual": false
+    },
+    {
+      "day": "2025-11-19",
+      "person": "companion",
+      "scene": "house",
+      "manual": false
+    },
+    {
+      "day": "2025-11-20",
+      "person": "me",
+      "scene": "house",
+      "manual": false
+    },
+    {
+      "day": "2025-11-20",
+      "person": "companion",
+      "scene": "house",
+      "manual": false
+    },
+    {
+      "day": "2025-11-21",
+      "person": "me",
+      "scene": "training",
+      "manual": false
+    },
+    {
+      "day": "2025-11-21",
+      "person": "companion",
+      "scene": "game",
+      "manual": false
+    },
+    {
+      "day": "2025-11-22",
+      "person": "me",
+      "scene": "craft",
+      "manual": false
+    },
+    {
+      "day": "2025-11-22",
+      "person": "companion",
+      "scene": "town",
+      "manual": false
+    },
+    {
+      "day": "2025-11-23",
+      "person": "me",
+      "scene": "market",
+      "manual": false
+    },
+    {
+      "day": "2025-11-23",
+      "person": "companion",
+      "scene": "house",
+      "manual": false
+    },
+    {
+      "day": "2025-11-24",
+      "person": "me",
+      "scene": "training",
+      "manual": false
+    },
+    {
+      "day": "2025-11-24",
+      "person": "companion",
+      "scene": "house",
+      "manual": false
+    },
+    {
+      "day": "2025-11-25",
+      "person": "me",
+      "scene": "reading",
+      "manual": false
+    },
+    {
+      "day": "2025-11-25",
+      "person": "companion",
+      "scene": "dinner",
+      "manual": false
+    },
+    {
+      "day": "2025-11-26",
+      "person": "me",
+      "scene": "oak",
+      "manual": false
+    },
+    {
+      "day": "2025-11-26",
+      "person": "companion",
+      "scene": "oak",
+      "manual": false
+    },
+    {
+      "day": "2025-11-27",
+      "person": "me",
+      "scene": "town",
+      "manual": false
+    },
+    {
+      "day": "2025-11-27",
+      "person": "companion",
+      "scene": "house",
+      "manual": false
+    },
+    {
+      "day": "2025-11-28",
+      "person": "me",
+      "scene": "house",
+      "manual": false
+    },
+    {
+      "day": "2025-11-28",
+      "person": "companion",
+      "scene": "house",
+      "manual": false
+    },
+    {
+      "day": "2025-11-29",
+      "person": "me",
+      "scene": "walk",
+      "manual": false
+    },
+    {
+      "day": "2025-11-29",
+      "person": "companion",
+      "scene": "house",
+      "manual": false
+    },
+    {
+      "day": "2025-11-30",
+      "person": "me",
+      "scene": "dinner",
+      "manual": false
+    },
+    {
+      "day": "2025-11-30",
+      "person": "companion",
+      "scene": "craft",
+      "manual": false
+    },
+    {
+      "day": "2025-12-01",
+      "person": "me",
+      "scene": "oak",
+      "manual": false
+    },
+    {
+      "day": "2025-12-01",
+      "person": "companion",
+      "scene": "market",
+      "manual": false
+    },
+    {
+      "day": "2025-12-02",
+      "person": "me",
+      "scene": "house",
+      "manual": false
+    },
+    {
+      "day": "2025-12-02",
+      "person": "companion",
+      "scene": "oak",
+      "manual": false
+    },
+    {
+      "day": "2025-12-03",
+      "person": "me",
+      "scene": "house",
+      "manual": false
+    },
+    {
+      "day": "2025-12-03",
+      "person": "companion",
+      "scene": "reading",
+      "manual": false
+    },
+    {
+      "day": "2025-12-04",
+      "person": "me",
+      "scene": "oak",
+      "manual": false
+    },
+    {
+      "day": "2025-12-04",
+      "person": "companion",
+      "scene": "house",
+      "manual": false
+    },
+    {
+      "day": "2025-12-05",
+      "person": "me",
+      "scene": "oak",
+      "manual": false
+    },
+    {
+      "day": "2025-12-05",
+      "person": "companion",
+      "scene": "house",
+      "manual": false
+    },
+    {
+      "day": "2025-12-06",
+      "person": "me",
+      "scene": "market",
+      "manual": false
+    },
+    {
+      "day": "2025-12-06",
+      "person": "companion",
+      "scene": "house",
+      "manual": false
+    },
+    {
+      "day": "2025-12-07",
+      "person": "me",
+      "scene": "training",
+      "manual": false
+    },
+    {
+      "day": "2025-12-07",
+      "person": "companion",
+      "scene": "house",
+      "manual": false
+    },
+    {
+      "day": "2025-12-08",
+      "person": "me",
+      "scene": "oak",
+      "manual": false
+    },
+    {
+      "day": "2025-12-08",
+      "person": "companion",
+      "scene": "dinner",
+      "manual": false
+    },
+    {
+      "day": "2025-12-09",
+      "person": "me",
+      "scene": "oak",
+      "manual": false
+    },
+    {
+      "day": "2025-12-09",
+      "person": "companion",
+      "scene": "dance",
+      "manual": false
+    },
+    {
+      "day": "2025-12-10",
+      "person": "me",
+      "scene": "house",
+      "manual": false
+    },
+    {
+      "day": "2025-12-10",
+      "person": "companion",
+      "scene": "house",
+      "manual": false
+    },
+    {
+      "day": "2025-12-11",
+      "person": "me",
+      "scene": "house",
+      "manual": false
+    },
+    {
+      "day": "2025-12-11",
+      "person": "companion",
+      "scene": "house",
+      "manual": false
+    },
+    {
+      "day": "2025-12-12",
+      "person": "me",
+      "scene": "walk",
+      "manual": false
+    },
+    {
+      "day": "2025-12-12",
+      "person": "companion",
+      "scene": "training",
+      "manual": false
+    },
+    {
+      "day": "2025-12-13",
+      "person": "me",
+      "scene": "dinner",
+      "manual": false
+    },
+    {
+      "day": "2025-12-13",
+      "person": "companion",
+      "scene": "craft",
+      "manual": false
+    },
+    {
+      "day": "2025-12-14",
+      "person": "me",
+      "scene": "dance",
+      "manual": false
+    },
+    {
+      "day": "2025-12-14",
+      "person": "companion",
+      "scene": "market",
+      "manual": false
+    },
+    {
+      "day": "2025-12-15",
+      "person": "me",
+      "scene": "oak",
+      "manual": false
+    },
+    {
+      "day": "2025-12-15",
+      "person": "companion",
+      "scene": "training",
+      "manual": false
+    },
+    {
+      "day": "2025-12-16",
+      "person": "me",
+      "scene": "oak",
+      "manual": false
+    },
+    {
+      "day": "2025-12-16",
+      "person": "companion",
+      "scene": "feast",
+      "manual": false
+    },
+    {
+      "day": "2025-12-17",
+      "person": "me",
+      "scene": "oak",
+      "manual": false
+    },
+    {
+      "day": "2025-12-17",
+      "person": "companion",
+      "scene": "game",
+      "manual": false
+    },
+    {
+      "day": "2025-12-18",
+      "person": "me",
+      "scene": "craft",
+      "manual": false
+    },
+    {
+      "day": "2025-12-18",
+      "person": "companion",
+      "scene": "house",
+      "manual": false
+    },
+    {
+      "day": "2025-12-19",
+      "person": "me",
+      "scene": "market",
+      "manual": false
+    },
+    {
+      "day": "2025-12-19",
+      "person": "companion",
+      "scene": "house",
+      "manual": false
+    },
+    {
+      "day": "2025-12-20",
+      "person": "me",
+      "scene": "oak",
+      "manual": false
+    },
+    {
+      "day": "2025-12-20",
+      "person": "companion",
+      "scene": "walk",
+      "manual": false
+    },
+    {
+      "day": "2025-12-21",
+      "person": "me",
+      "scene": "oak",
+      "manual": false
+    },
+    {
+      "day": "2025-12-21",
+      "person": "companion",
+      "scene": "oak",
+      "manual": false
+    },
+    {
+      "day": "2025-12-22",
+      "person": "me",
+      "scene": "oak",
+      "manual": false
+    },
+    {
+      "day": "2025-12-22",
+      "person": "companion",
+      "scene": "dance",
+      "manual": false
+    },
+    {
+      "day": "2025-12-23",
+      "person": "me",
+      "scene": "house",
+      "manual": false
+    },
+    {
+      "day": "2025-12-23",
+      "person": "companion",
+      "scene": "training",
+      "manual": false
+    },
+    {
+      "day": "2025-12-24",
+      "person": "me",
+      "scene": "house",
+      "manual": false
+    },
+    {
+      "day": "2025-12-24",
+      "person": "companion",
+      "scene": "oak",
+      "manual": false
+    },
+    {
+      "day": "2025-12-25",
+      "person": "me",
+      "scene": "walk",
+      "manual": false
+    },
+    {
+      "day": "2025-12-25",
+      "person": "companion",
+      "scene": "oak",
+      "manual": false
+    },
+    {
+      "day": "2025-12-26",
+      "person": "me",
+      "scene": "oak",
+      "manual": false
+    },
+    {
+      "day": "2025-12-26",
+      "person": "companion",
+      "scene": "craft",
+      "manual": false
+    },
+    {
+      "day": "2025-12-27",
+      "person": "me",
+      "scene": "dance",
+      "manual": false
+    },
+    {
+      "day": "2025-12-27",
+      "person": "companion",
+      "scene": "oak",
+      "manual": false
+    },
+    {
+      "day": "2025-12-28",
+      "person": "me",
+      "scene": "oak",
+      "manual": false
+    },
+    {
+      "day": "2025-12-28",
+      "person": "companion",
+      "scene": "training",
+      "manual": false
+    },
+    {
+      "day": "2025-12-29",
+      "person": "me",
+      "scene": "training",
+      "manual": false
+    },
+    {
+      "day": "2025-12-29",
+      "person": "companion",
+      "scene": "house",
+      "manual": false
+    },
+    {
+      "day": "2025-12-30",
+      "person": "me",
+      "scene": "house",
+      "manual": false
+    },
+    {
+      "day": "2025-12-30",
+      "person": "companion",
+      "scene": "house",
+      "manual": false
+    },
+    {
+      "day": "2025-12-31",
+      "person": "me",
+      "scene": "craft",
+      "manual": false
+    },
+    {
+      "day": "2025-12-31",
+      "person": "companion",
+      "scene": "town",
+      "manual": false
+    }
+  ]
+}

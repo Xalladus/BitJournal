@@ -1,0 +1,10 @@
+dist/server/
+.openai/
+.wrangler/
+node_modules/
+.env*
+*.db
+*.sqlite*
+backups/
+private-data/
+.DS_Store

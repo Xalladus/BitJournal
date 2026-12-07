@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101824"><meta name="description" content="A private contribution calendar for the things you do in everyday life.">
+<title>Bit Journal</title>
+<link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon.png?v=quest-journal">
+<link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png?v=quest-journal">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Bit Journal">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="/manifest.webmanifest?v=quest-journal">
+<link rel="stylesheet" href="inventory.css?v=scene-icon">
+<style>
+:root{color-scheme:dark;--bg:#0c141c;--panel:#131e29;--edge:#2a3a49;--text:#edf4f8;--muted:#a8b8c5;--green:#a3f6bf;--s0:#253441;--s1:#235942;--s2:#2b8a59;--s3:#4dc781;--s4:#a3f6bf}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 64% 0%,#172e39 0%,var(--bg) 55%);color:var(--text);font:1rem/1.5 system-ui,sans-serif;min-height:100vh}button,input,select{font:inherit}button,select{cursor:pointer}button,select,input{color:var(--text);background:#182532;border:1px solid var(--edge);border-radius:9px;padding:.55rem .8rem}button:hover{border-color:#748b9c}button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--green);outline-offset:3px}button:disabled{opacity:.45;cursor:default}.primary{color:#11231c;background:var(--green);font-weight:750;border-color:var(--green)}.primary:hover{background:#c0ffd5}button.plain{color:var(--muted);background:none;border-color:transparent}button.plain:hover{border-color:var(--edge);color:var(--text)}
+main{max-width:1120px;margin:auto;padding:2.5rem 1.5rem 3rem}.mast{display:flex;align-items:center;gap:.6rem;font-size:.9rem;font-weight:700;color:var(--green)}.mark{display:grid;grid-template-columns:repeat(2,6px);gap:3px}.mark i{height:6px;border-radius:1px;background:#59c586}.mark i:nth-child(2){background:var(--s1)}.mark i:nth-child(3){background:var(--s2)}.mark i:last-child{background:var(--s4)}h1{font-size:clamp(2.6rem,7vw,5rem);line-height:1.02;letter-spacing:-.065em;margin:1rem 0 .6rem}h2{font-size:1.2rem;margin:0;letter-spacing:-.02em}p{margin:.3rem 0}.muted,small{color:var(--muted)}header{margin-bottom:1.7rem}.intro{max-width:46ch;color:var(--muted)}.panel{background:var(--panel);border:1px solid var(--edge);border-radius:16px;padding:1.25rem;box-shadow:0 15px 35px #080d1430}.panel + .panel{margin-top:1rem}.heading,.controls,.key,.meta,.row,.data-actions{display:flex;align-items:center;gap:.55rem;flex-wrap:wrap}.heading{justify-content:space-between;align-items:flex-start}.controls label{font-size:.9rem;color:var(--muted)}.stats{display:flex;gap:1.5rem;margin:1.05rem 0 .75rem;flex-wrap:wrap;font-size:.9rem;color:var(--muted)}.stats strong{color:var(--green);font-weight:800;margin-right:.27rem}.scroll{overflow-x:auto;padding:5px 4px 10px;-webkit-overflow-scrolling:touch;scrollbar-color:#527568 #172532}.chart{--cell:clamp(12px,1.05vw,14px);--gap:4px;display:grid;grid-template-columns:2.25rem repeat(53,var(--cell));grid-template-rows:1.2rem repeat(7,var(--cell));gap:var(--gap);width:max-content}.month,.weekday{font-size:.75rem;color:var(--muted);line-height:1}.month{align-self:start;white-space:nowrap}.weekday{align-self:center}.sq{border:0;padding:0;border-radius:3px;width:var(--cell);height:var(--cell);background:var(--s0);position:relative}.sq:hover{outline:1px solid var(--text);outline-offset:1px}.sq[aria-pressed=true]{outline:1px solid var(--text);outline-offset:2px}.sq:focus-visible{z-index:1}.future{opacity:.28;pointer-events:none}.lv0{background:var(--s0)}.lv1{background:var(--s1)}.lv2{background:var(--s2)}.lv3{background:var(--s3)}.lv4{background:var(--s4)}.meta{justify-content:space-between;color:var(--muted);font-size:.89rem;margin-top:.55rem}.key{gap:4px}.key i{width:12px;height:12px;border-radius:2px}.key span{margin:0 4px}.layout{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:1rem;margin-top:1rem}.layout .panel{margin:0}.tasks,.entries{list-style:none;padding:0;margin:.65rem 0 0}.row{justify-content:space-between;border-top:1px solid var(--edge);padding:.55rem 0;min-height:47px}.row .name{overflow-wrap:anywhere;flex:1;min-width:8rem}.row .remove{font-size:.85rem}.tag{font-size:.86rem;color:var(--muted)}.log{min-width:4.7rem}.date-row{margin-top:.5rem}.date-row input{max-width:100%}form{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:1rem}form input{flex:1;min-width:10rem}.empty{margin:.9rem 0;color:var(--muted)}footer{padding-top:1.3rem;font-size:.9rem;color:var(--muted)}summary{cursor:pointer;width:fit-content}.data-actions{margin:.65rem 0}#message{min-height:1.4em;margin-top:.35rem;color:var(--green)}.skip{position:absolute;left:-9999px}.skip:focus{left:1rem;top:.5rem;z-index:5;background:var(--panel);padding:.5rem;color:var(--text)}
+@media(max-width:680px){main{padding:1.4rem .85rem 2rem}.layout{grid-template-columns:1fr}.panel{padding:.95rem}.heading{gap:.75rem}.chart{--cell:16px}.stats{gap:.9rem}.controls{gap:.4rem}input[type=date]{min-height:44px}.log{min-height:44px}}
+</style>
+</head>
+<body><a class="skip" href="#log-summary">Skip to activity log</a>
+<main>
+<header class="page-head"><div class="journal-banner" id="daily-banner" data-scene="oak"><img class="journal-banner-art" src="/icons/sunny-oak-header.webp" width="2172" height="724" alt="A sunny oak overlooking a distant castle." fetchpriority="high"><div class="title-area"><div class="mast"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span> THE DAILY LEDGER</div><h1 class="quest-title"><img src="/icons/quest-wordmark.svg" alt="Bit Journal" width="442" height="90"></h1><div class="quest-rule" aria-hidden="true"><i></i></div><p class="intro">Make everyday a new quest.</p></div><button type="button" class="scene-trigger" id="choose-scene" aria-haspopup="dialog" aria-label="Choose scene" aria-describedby="scene-state" title="Choose scene"><span class="scene-trigger-frame"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="16.8" cy="7.2" r="2"/><path d="M3.5 17.7 9.5 10.8 13.8 15.7 16.9 12.5 20.5 16.5M3.5 20h17"/></svg></span></button><span id="scene-state" class="scene-state-sr" aria-live="polite"></span></div><div class="profile-box"><span class="eyebrow">Logging for</span><div id="profile-nav" aria-label="Who are you logging for?"></div></div></header><div id="profile-editor"></div>
+<dialog id="scene-gallery" aria-labelledby="scene-gallery-title" aria-describedby="scene-gallery-context"><div class="scene-dialog-head"><div><h2 id="scene-gallery-title">Choose a scene</h2><p id="scene-gallery-context"></p></div><button type="button" id="scene-close" class="plain" autofocus>Close</button></div><div class="scene-dialog-body"><button type="button" id="scene-auto" class="plain" aria-pressed="false">Use automatic scene</button><div id="scene-options" class="scene-grid"></div></div></dialog>
+
+<nav id="ledger-nav" aria-label="Ledger views"><button id="daily-tab" type="button" aria-pressed="true">Daily log</button><button id="social-tab" type="button" aria-pressed="false">Social</button></nav>
+<details id="logger" class="disclosure log-accordion" open>
+ <summary id="log-summary" aria-controls="log-content">
+  <span id="log-summary-title">Log activities</span>
+  <span id="log-recap"></span>
+ </summary>
+ <div id="log-content">
+ <section class="log-panel" id="daily-panel" aria-labelledby="log-title"><h2 id="log-title">Activity inventory</h2><p class="muted">Open a group and tap an icon to log it.</p><div class="date-row controls"><label for="date">Log for</label><input type="date" id="date"><button class="plain" id="today">Today</button></div><details class="disclosure inventory-group mood-log" id="mood-accordion">
+ <summary><span class="log-group-title" id="mood-title">Mood check-in</span><span class="log-count" id="mood-count"></span></summary>
+ <div class="log-group-body"><p class="muted">You can log more than one mood.</p><div id="mood-tiles" class="inventory-grid" aria-label="Mood options"></div></div>
+</details>
+ <div class="tasks" id="tasks"></div>
+</section>
+ <section class="log-panel" id="social-panel" aria-labelledby="social-title" hidden>
+  <div class="heading"><div><h2 id="social-title">Social</h2><p class="muted">In person, on the phone, or online. It all counts as time together.</p></div><button class="primary" type="button" id="add-person">Add a person</button></div>
+  <div class="date-row controls"><label for="social-date">Log for</label><input type="date" id="social-date"><button class="plain" id="social-today" type="button">Today</button></div>
+  <div id="contact-editor"><form id="person-form" hidden><h3 id="person-form-title" tabindex="-1">Create a person</h3>
+   <div class="portrait-builder"><div id="portrait-preview" role="img" aria-label="Live portrait preview"></div>
+    <div class="person-fields"><label for="person-name" class="full" id="person-name-label">Name<input id="person-name" maxlength="60" required autocomplete="off"></label><div id="portrait-fields"></div></div>
+   </div>
+   <div class="data-actions"><button type="submit" class="primary" id="save-portrait">Save person</button><button type="button" id="cancel-person">Cancel</button></div>
+  </form></div>
+  <div id="people-list"></div>
+ </section>
+ </div>
+</details>
+<details class="calendar-filters disclosure" id="calendar-filters">
+ <summary id="calendar-filter-summary" aria-controls="calendar-filter-content"><span>Calendar filters</span><span id="filter-recap"></span></summary>
+ <div id="calendar-filter-content">
+  <section id="category-section" aria-labelledby="category-heading"><h3 id="category-heading">Category</h3><div class="option-grid" id="calendar-category" role="group" aria-label="Calendar category"></div></section>
+  <section id="activity-section" aria-labelledby="calendar-item-label" hidden><h3 id="calendar-item-label">Activity</h3><div class="option-grid" id="calendar-activity" role="group" aria-labelledby="calendar-item-label"></div></section>
+  <section aria-labelledby="calendar-person-label"><h3 id="calendar-person-label">Calendar for</h3><div class="option-grid" id="calendar-person" role="group" aria-labelledby="calendar-person-label"></div></section>
+ </div>
+</details>
+<section class="panel calendar-panel" aria-labelledby="calendar-title">
+ <div class="heading"><div><h2 id="calendar-title">Contribution calendar</h2><p class="muted" id="range"></p></div><div class="controls calendar-controls">
+ <div class="zoom-controls" role="group" aria-label="Calendar zoom"><button type="button" id="zoom-year" aria-pressed="true">Year</button><button type="button" id="zoom-month" aria-pressed="false">Month</button><button type="button" id="zoom-week" aria-pressed="false">Week</button></div><button type="button" id="older" aria-label="Show earlier weeks">Earlier</button><button type="button" id="newer" aria-label="Show later weeks">Later</button></div></div>
+ <div class="stats" id="stats" aria-live="polite"></div>
+ <div class="scroll" id="scroll"><div class="chart" id="chart" aria-label="Calendar. Use arrow keys to move between dates."></div></div>
+ <div class="meta"><span id="date-caption">Select a square to see that day.</span><div class="key" aria-label="Color scale from 0 to 4 or more entries"><span>Less</span><i class="lv0"></i><i class="lv1"></i><i class="lv2"></i><i class="lv3"></i><i class="lv4"></i><span>More</span></div></div>
+</section>
+<section class="panel day-detail" aria-labelledby="day-title"><h2 id="day-title">Day log</h2><p class="muted" id="day-label"></p><ul class="entries" id="entries"></ul><p class="empty" id="empty">Nothing logged for this day yet.</p></section>
+<footer><details id="data-backups"><summary>Data and backups</summary><aside class="journal-sync" aria-label="Journal sync"><p id="sync-status" role="status">Checking journal sync…</p><button type="button" id="sync-start" hidden>Sync this device’s journal</button><button type="button" id="sync-retry" hidden>Retry sync</button></aside><p>Local mode stores this journal in this browser only. A private ChatGPT Site can enable account sync. Export backups regularly.</p><div class="data-actions"><button id="export">Export backup</button><button id="import">Import backup</button><input hidden id="backup-file" type="file" accept=".json,application/json"></div></details><details class="phone-install"><summary>Install on iPhone</summary><p>Open this page in Safari, then use Share → Add to Home Screen. Turn on Open as Web App if you see it.</p><p><a href="/icons/life-squares-icon.png" download="bit-journal-icon.png">Download the app icon (PNG)</a></p></details><p id="message" role="status"></p></footer>
+</main>
+<script src="config.js" defer></script><script src="sprites.js" defer></script><script src="inventory.js?v=short-labels" defer></script><script src="social.js?v=online-label" defer></script><script src="calendar-detail.js?v=balanced-color" defer></script><script src="journal-sync.js?v=scene-gallery" defer></script><script src="daily-scenes.js?v=2" defer></script><script src="app.js?v=scene-icon" defer></script></body></html>
