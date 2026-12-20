@@ -1,6 +1,6 @@
 "use strict";
-const journalFields=["activities","logs","avatars","sceneOverrides"];
-const isJournalMap=field=>field==="avatars"||field==="sceneOverrides";
+const journalFields=["activities","logs","avatars","sceneOverrides","couples","profileOptions"];
+const isJournalMap=field=>["avatars","sceneOverrides","couples","profileOptions"].includes(field);
 function entriesFor(state,field){
  return new Map(isJournalMap(field)?Object.entries(state[field]||{}):(state[field]||[]).map(value=>[value.id,value]));
 }
@@ -21,7 +21,7 @@ function applyJournalChanges(state,operations){
   for(const op of operations)for(const [id,value] of (op.changes[field]||[])){
    if(value===null)records.delete(id);else records.set(id,value);
   }
-  if(field!=="sceneOverrides"||records.size||Object.hasOwn(state,field)||operations.some(op=>op.changes[field]?.length))
+  if(!["sceneOverrides","couples","profileOptions"].includes(field)||records.size||Object.hasOwn(state,field)||operations.some(op=>op.changes[field]?.length))
    next[field]=isJournalMap(field)?Object.fromEntries(records):[...records.values()];
  }
  return next;
@@ -78,7 +78,7 @@ function createJournalSync({key,normalize,get,load,notice,status,start,retry}){
     const remote=await api("GET");
     if(remote.revision===0&&remote.journal===null){
      if(active){say("No synced journal found. This device’s copy is safe; retry before making changes.","problem",true);return}
-     say("Set up sync on your Mac first to keep its logs, people, and portraits.");
+     say("Set up sync on the device whose logs, people, and portraits you want to keep.");
      start.hidden=false;return;
     }
     if(remote.revision<1||!remote.journal)throw new Error("Invalid journal response.");

@@ -56,4 +56,4 @@ Once your own private URL works in Safari, use Share → Add to Home Screen. If 
 
 ## Known installation work
 
-The public starter has generic Me and Companion profiles. Validate optional sync on an empty private Site and record the actual supported tooling before describing that installation route as tested. Do not claim a one-click install until that path has been exercised from a fresh account or clean environment.
+The public starter opens with one profile. Friends → Logging profiles lets you enable or hide the optional Companion profile. Validate optional sync on an empty private Site and record the actual supported tooling before describing that installation route as tested. Do not claim a one-click install until that path has been exercised from a fresh account or clean environment.

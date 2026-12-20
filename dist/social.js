@@ -1,6 +1,16 @@
 "use strict";
 const avatarStarters={me:{shape:"oval",skin:"bronze",hair:"short",shirt:"henley",shirtColor:"navy"},companion:{shape:"oval",skin:"bronze",hair:"short",shirt:"henley",shirtColor:"navy"}};
 const encounters={person:"In person",phone:"Phone",game:"Online"};
+const meetupTypes={restaurant:"Restaurant",movie:"Movie","board-games":"Board Games","video-games":"Video Games",dancing:"Dancing",kickback:"Kickback"};
+function meetupTypesFor(log){
+ if(log.mode!=="person")return [];
+ const selected=Array.isArray(log.meetups)?log.meetups:[log.meetup];
+ return Object.keys(meetupTypes).filter(type=>selected.includes(type));
+}
+function encounterLabel(log){
+ const types=meetupTypesFor(log);
+ return Object.hasOwn(encounters,log.mode)?encounters[log.mode]+(types.length?" · "+types.map(type=>meetupTypes[type]).join(", "):""):"";
+}
 const portraitFields={
  shape:{label:"Head shape",items:{round:"Round",oval:"Oval",square:"Square",heart:"Heart-shaped"}},
  skin:{label:"Skin tone",items:{sand:"Sand",peach:"Peach",honey:"Honey",bronze:"Bronze",umber:"Umber",deep:"Deep umber"}},

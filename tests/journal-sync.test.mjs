@@ -105,3 +105,32 @@ assert.equal((await call("PUT","owner",{revision:5,journal:{...next,sceneOverrid
 assert.equal((await call("PUT","owner",{revision:5,journal:{...next,sceneOverrides:{}}})).status,200);
 assert.deepEqual((await (await call("GET","owner")).json()).journal.sceneOverrides,{});
 console.log("Verified scene locks sync by date and profile, old clients cannot wipe locks, and clearing a lock persists.");
+
+const relationSource=appSource.slice(appSource.indexOf("function coupleKey("),appSource.indexOf("let couplesRenderStamp="));
+const profileSource=appSource.slice(appSource.indexOf("function companionEnabled("),appSource.indexOf("function updateProfiles("));
+const relationship=runInNewContext(relationSource+profileSource+`
+ ({cleanCouples,coupleKey,companionEnabled})`,{isContact:a=>a.group==="Social"});
+const friends=[{id:"contact-a",name:"Avery",group:"Social"},{id:"contact-b",name:"Blake",group:"Social"}];
+const pairKey=relationship.coupleKey("contact-b","contact-a");
+assert.equal(pairKey,"contact-a:contact-b");
+assert.equal(relationship.coupleKey("contact-a","contact-a"),null);
+assert.equal(JSON.stringify(relationship.cleanCouples({[pairKey]:true,"contact-a:missing":true},friends)),JSON.stringify({[pairKey]:true}));
+assert.equal(relationship.companionEnabled({logs:[],avatars:{}}),false);
+assert.equal(relationship.companionEnabled({logs:[{person:"companion"}],avatars:{}}),true);
+assert.equal(relationship.companionEnabled({logs:[{person:"companion"}],avatars:{},profileOptions:{companion:false}}),false);
+assert.equal(relationship.companionEnabled({logs:[],avatars:{},profileOptions:{companion:true}}),true);
+const publicState={...next,activities:[...next.activities,...friends]};
+const paired={...publicState,couples:{[pairKey]:true},profileOptions:{companion:false}};
+const syncedPair=apply(publicState,[{changes:changes(publicState,paired)}]);
+assert.equal(JSON.stringify(syncedPair.couples),JSON.stringify(paired.couples));
+assert.equal(syncedPair.profileOptions.companion,false);
+assert.equal((await call("PUT","owner",{revision:6,journal:paired})).status,200);
+assert.equal((await call("PUT","owner",{revision:7,journal:publicState})).status,200);
+const restoredPair=await (await call("GET","owner")).json();
+assert.deepEqual(restoredPair.journal.couples,paired.couples);
+assert.deepEqual(restoredPair.journal.profileOptions,paired.profileOptions);
+assert.equal((await call("PUT","owner",{revision:8,journal:{...paired,couples:{"contact-a:missing":true}}})).status,400);
+assert.equal((await call("PUT","owner",{revision:8,journal:{...paired,profileOptions:{companion:"false"}}})).status,400);
+assert.equal((await call("PUT","owner",{revision:8,journal:{...paired,couples:{}}})).status,200);
+assert.deepEqual((await (await call("GET","owner")).json()).journal.couples,{});
+console.log("Verified single-profile defaults, legacy profiles, couple validation, and old-client sync preservation.");

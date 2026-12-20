@@ -9,8 +9,8 @@ Bit Journal is designed to be maintained with ChatGPT or Codex. Ask your AI to a
 ## What you can do
 
 - Log everyday activities, movement, body focus, and moods.
-- Keep two logging profiles and customize their portraits.
-- Create social contacts and record time together in person, by phone, or online.
+- Start with one logging profile. Enable a second one only if you want it.
+- Manage portraits and link couples in Friends. Use Social to log time with a friend or a couple, in person, by phone, or online.
 - Explore the calendar by date, person, category, and activity.
 - See an automatic illustrated scene for the selected day, or pin your own scene from the gallery.
 - Export a JSON backup and merge an existing backup.

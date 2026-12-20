@@ -10,7 +10,7 @@
 <meta name="apple-mobile-web-app-title" content="Bit Journal">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="manifest" href="/manifest.webmanifest?v=quest-journal">
-<link rel="stylesheet" href="inventory.css?v=scene-icon">
+<link rel="stylesheet" href="inventory.css?v=friends-profiles">
 <style>
 :root{color-scheme:dark;--bg:#0c141c;--panel:#131e29;--edge:#2a3a49;--text:#edf4f8;--muted:#a8b8c5;--green:#a3f6bf;--s0:#253441;--s1:#235942;--s2:#2b8a59;--s3:#4dc781;--s4:#a3f6bf}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 64% 0%,#172e39 0%,var(--bg) 55%);color:var(--text);font:1rem/1.5 system-ui,sans-serif;min-height:100vh}button,input,select{font:inherit}button,select{cursor:pointer}button,select,input{color:var(--text);background:#182532;border:1px solid var(--edge);border-radius:9px;padding:.55rem .8rem}button:hover{border-color:#748b9c}button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--green);outline-offset:3px}button:disabled{opacity:.45;cursor:default}.primary{color:#11231c;background:var(--green);font-weight:750;border-color:var(--green)}.primary:hover{background:#c0ffd5}button.plain{color:var(--muted);background:none;border-color:transparent}button.plain:hover{border-color:var(--edge);color:var(--text)}
@@ -23,7 +23,7 @@ main{max-width:1120px;margin:auto;padding:2.5rem 1.5rem 3rem}.mast{display:flex;
 <header class="page-head"><div class="journal-banner" id="daily-banner" data-scene="oak"><img class="journal-banner-art" src="/icons/sunny-oak-header.webp" width="2172" height="724" alt="A sunny oak overlooking a distant castle." fetchpriority="high"><div class="title-area"><div class="mast"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span> THE DAILY LEDGER</div><h1 class="quest-title"><img src="/icons/quest-wordmark.svg" alt="Bit Journal" width="442" height="90"></h1><div class="quest-rule" aria-hidden="true"><i></i></div><p class="intro">Make everyday a new quest.</p></div><button type="button" class="scene-trigger" id="choose-scene" aria-haspopup="dialog" aria-label="Choose scene" aria-describedby="scene-state" title="Choose scene"><span class="scene-trigger-frame"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="16.8" cy="7.2" r="2"/><path d="M3.5 17.7 9.5 10.8 13.8 15.7 16.9 12.5 20.5 16.5M3.5 20h17"/></svg></span></button><span id="scene-state" class="scene-state-sr" aria-live="polite"></span></div><div class="profile-box"><span class="eyebrow">Logging for</span><div id="profile-nav" aria-label="Who are you logging for?"></div></div></header><div id="profile-editor"></div>
 <dialog id="scene-gallery" aria-labelledby="scene-gallery-title" aria-describedby="scene-gallery-context"><div class="scene-dialog-head"><div><h2 id="scene-gallery-title">Choose a scene</h2><p id="scene-gallery-context"></p></div><button type="button" id="scene-close" class="plain" autofocus>Close</button></div><div class="scene-dialog-body"><button type="button" id="scene-auto" class="plain" aria-pressed="false">Use automatic scene</button><div id="scene-options" class="scene-grid"></div></div></dialog>
 
-<nav id="ledger-nav" aria-label="Ledger views"><button id="daily-tab" type="button" aria-pressed="true">Daily log</button><button id="social-tab" type="button" aria-pressed="false">Social</button></nav>
+<nav id="ledger-nav" aria-label="Ledger views"><button id="daily-tab" type="button" aria-pressed="true"><span class="desktop-ledger-label">Daily log</span><svg class="phone-ledger-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path fill="currentColor" fill-rule="evenodd" d="M2 2h10v1h2v12H2zm2 2v9h8V4zm1 1h1v7H5zm2 1h4v1H7zm0 3h4v1H7z"/></svg><span class="phone-ledger-label">Journal</span></button><button id="social-tab" type="button" aria-pressed="false"><svg class="phone-ledger-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path fill="currentColor" d="M3 2h4v1h1v4H7v1H3V7H2V3h1zm7 2h3v1h1v3h-1v1h-3V8H9V5h1zM2 9h6v1h1v4H1v-4h1zm9 1h3v1h1v3h-5v-3h1z"/></svg><span class="desktop-ledger-label">Social</span><span class="phone-ledger-label">Social</span></button><button id="friends-tab" type="button" aria-pressed="false" aria-controls="friends-panel"><svg class="phone-ledger-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path fill="currentColor" fill-rule="evenodd" d="M3 1h10v2h2v12H3v-2H1V3h2zm2 2v10h8V3zm2 2h4v3H7zm-1 4h6v2H6z"/></svg><span class="desktop-ledger-label">Friends</span><span class="phone-ledger-label">Friends</span></button></nav>
 <details id="logger" class="disclosure log-accordion" open>
  <summary id="log-summary" aria-controls="log-content">
   <span id="log-summary-title">Log activities</span>
@@ -37,14 +37,8 @@ main{max-width:1120px;margin:auto;padding:2.5rem 1.5rem 3rem}.mast{display:flex;
  <div class="tasks" id="tasks"></div>
 </section>
  <section class="log-panel" id="social-panel" aria-labelledby="social-title" hidden>
-  <div class="heading"><div><h2 id="social-title">Social</h2><p class="muted">In person, on the phone, or online. It all counts as time together.</p></div><button class="primary" type="button" id="add-person">Add a person</button></div>
+  <div class="heading"><div><h2 id="social-title">Social</h2><p class="muted">In person, on the phone, or online. It all counts as time together.</p></div></div>
   <div class="date-row controls"><label for="social-date">Log for</label><input type="date" id="social-date"><button class="plain" id="social-today" type="button">Today</button></div>
-  <div id="contact-editor"><form id="person-form" hidden><h3 id="person-form-title" tabindex="-1">Create a person</h3>
-   <div class="portrait-builder"><div id="portrait-preview" role="img" aria-label="Live portrait preview"></div>
-    <div class="person-fields"><label for="person-name" class="full" id="person-name-label">Name<input id="person-name" maxlength="60" required autocomplete="off"></label><div id="portrait-fields"></div></div>
-   </div>
-   <div class="data-actions"><button type="submit" class="primary" id="save-portrait">Save person</button><button type="button" id="cancel-person">Cancel</button></div>
-  </form></div>
   <div id="people-list"></div>
  </section>
  </div>
@@ -54,17 +48,41 @@ main{max-width:1120px;margin:auto;padding:2.5rem 1.5rem 3rem}.mast{display:flex;
  <div id="calendar-filter-content">
   <section id="category-section" aria-labelledby="category-heading"><h3 id="category-heading">Category</h3><div class="option-grid" id="calendar-category" role="group" aria-label="Calendar category"></div></section>
   <section id="activity-section" aria-labelledby="calendar-item-label" hidden><h3 id="calendar-item-label">Activity</h3><div class="option-grid" id="calendar-activity" role="group" aria-labelledby="calendar-item-label"></div></section>
-  <section aria-labelledby="calendar-person-label"><h3 id="calendar-person-label">Calendar for</h3><div class="option-grid" id="calendar-person" role="group" aria-labelledby="calendar-person-label"></div></section>
+  <section id="calendar-profile-section" aria-labelledby="calendar-person-label" hidden><h3 id="calendar-person-label">Calendar for</h3><div class="option-grid" id="calendar-person" role="group" aria-labelledby="calendar-person-label"></div></section>
  </div>
 </details>
-<section class="panel calendar-panel" aria-labelledby="calendar-title">
+<section class="panel calendar-panel" id="contribution-panel" aria-labelledby="calendar-title">
  <div class="heading"><div><h2 id="calendar-title">Contribution calendar</h2><p class="muted" id="range"></p></div><div class="controls calendar-controls">
  <div class="zoom-controls" role="group" aria-label="Calendar zoom"><button type="button" id="zoom-year" aria-pressed="true">Year</button><button type="button" id="zoom-month" aria-pressed="false">Month</button><button type="button" id="zoom-week" aria-pressed="false">Week</button></div><button type="button" id="older" aria-label="Show earlier weeks">Earlier</button><button type="button" id="newer" aria-label="Show later weeks">Later</button></div></div>
  <div class="stats" id="stats" aria-live="polite"></div>
  <div class="scroll" id="scroll"><div class="chart" id="chart" aria-label="Calendar. Use arrow keys to move between dates."></div></div>
  <div class="meta"><span id="date-caption">Select a square to see that day.</span><div class="key" aria-label="Color scale from 0 to 4 or more entries"><span>Less</span><i class="lv0"></i><i class="lv1"></i><i class="lv2"></i><i class="lv3"></i><i class="lv4"></i><span>More</span></div></div>
 </section>
-<section class="panel day-detail" aria-labelledby="day-title"><h2 id="day-title">Day log</h2><p class="muted" id="day-label"></p><ul class="entries" id="entries"></ul><p class="empty" id="empty">Nothing logged for this day yet.</p></section>
+<section class="panel day-detail" id="day-log-panel" aria-labelledby="day-title"><h2 id="day-title">Day log</h2><p class="muted" id="day-label"></p><ul class="entries" id="entries"></ul><p class="empty" id="empty">Nothing logged for this day yet.</p></section>
+  <section id="friends-panel" class="panel friends-management" aria-labelledby="friends-title" hidden>
+   <h2 id="friends-title" tabindex="-1">Friends</h2>
+   <div class="friends-body">
+    <section class="profile-settings" aria-labelledby="profile-settings-title"><h3 id="profile-settings-title">Logging profiles</h3><label><input type="checkbox" id="companion-toggle"> Enable a second logging profile</label><p class="muted">Optional. It can be for anyone. Turning it off hides the profile without deleting its history.</p></section>
+    <div class="friends-heading"><p class="muted">Create and edit portraits or link two friends as a couple. Log time together in Social.</p><button class="primary" type="button" id="add-person" aria-haspopup="dialog">+ Add a friend</button></div>
+    <section aria-labelledby="friends-roster-title"><h3 id="friends-roster-title">People</h3><div id="friends-list" class="people-grid"></div></section>
+    <section class="friends-couples" aria-labelledby="friends-couples-title">
+     <h3 id="friends-couples-title">Couples</h3>
+     <div id="couples-list" aria-label="Linked couples"></div>
+     <form id="couples-form" class="data-actions">
+      <label>First friend <select id="couple-first" required></select></label>
+      <label>Second friend <select id="couple-second" required></select></label>
+      <button type="submit" class="primary">Link friends</button>
+     </form>
+     <p id="couples-status" class="muted" role="status"></p>
+    </section>
+   </div>
+  </section>
+  <dialog id="contact-editor" aria-labelledby="person-form-title"><form id="person-form" hidden><h3 id="person-form-title" tabindex="-1">Create a person</h3>
+   <div class="portrait-builder"><div id="portrait-preview" role="img" aria-label="Live portrait preview"></div>
+    <div class="person-fields"><label for="person-name" class="full" id="person-name-label">Name<input id="person-name" maxlength="60" required autocomplete="off"></label><div id="portrait-fields"></div></div>
+   </div>
+   <div class="data-actions"><button type="submit" class="primary" id="save-portrait">Save person</button><button type="button" id="cancel-person">Cancel</button></div>
+  </form></dialog>
 <footer><details id="data-backups"><summary>Data and backups</summary><aside class="journal-sync" aria-label="Journal sync"><p id="sync-status" role="status">Checking journal sync…</p><button type="button" id="sync-start" hidden>Sync this device’s journal</button><button type="button" id="sync-retry" hidden>Retry sync</button></aside><p>Local mode stores this journal in this browser only. A private ChatGPT Site can enable account sync. Export backups regularly.</p><div class="data-actions"><button id="export">Export backup</button><button id="import">Import backup</button><input hidden id="backup-file" type="file" accept=".json,application/json"></div></details><details class="phone-install"><summary>Install on iPhone</summary><p>Open this page in Safari, then use Share → Add to Home Screen. Turn on Open as Web App if you see it.</p><p><a href="/icons/life-squares-icon.png" download="bit-journal-icon.png">Download the app icon (PNG)</a></p></details><p id="message" role="status"></p></footer>
 </main>
-<script src="config.js" defer></script><script src="sprites.js" defer></script><script src="inventory.js?v=short-labels" defer></script><script src="social.js?v=online-label" defer></script><script src="calendar-detail.js?v=balanced-color" defer></script><script src="journal-sync.js?v=scene-gallery" defer></script><script src="daily-scenes.js?v=2" defer></script><script src="app.js?v=scene-icon" defer></script></body></html>
+<script src="config.js" defer></script><script src="sprites.js" defer></script><script src="inventory.js?v=short-labels" defer></script><script src="social.js?v=friends-profiles" defer></script><script src="calendar-detail.js?v=balanced-color" defer></script><script src="journal-sync.js?v=friends-profiles" defer></script><script src="daily-scenes.js?v=2" defer></script><script src="app.js?v=friends-profiles" defer></script></body></html>

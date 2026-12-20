@@ -300,3 +300,51 @@ main{width:100%;max-width:1260px}
  .scene-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
  .scene-dialog-head,.scene-dialog-body{padding-inline:.65rem}
 }
+
+/* Compact mobile dock. Share the desktop controls and their existing state. */
+.phone-ledger-label,.phone-ledger-icon{display:none}
+@media(max-width:680px){
+ main{padding-bottom:calc(5.65rem + env(safe-area-inset-bottom,0px))}
+ #ledger-nav{position:fixed;z-index:8;inset:auto 0 calc(.5rem + env(safe-area-inset-bottom,0px));width:328px;max-width:calc(100% - 2.5rem);margin-inline:auto;margin-block:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border:1px solid var(--edge);border-radius:11px;background:#182532;padding:3px;box-shadow:0 4px 18px #080d1499}
+ #ledger-nav>button{min-width:0;min-height:50px;padding:4px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;border:1px solid transparent;border-radius:7px;background:transparent;line-height:1.15;touch-action:manipulation}
+ #ledger-nav>button[aria-pressed=true]{color:#fbe1a5;border-color:#c39b5b;background:#40332d}
+ #ledger-nav .phone-ledger-icon{display:block;width:20px;height:20px;flex:none;shape-rendering:crispEdges}
+ #ledger-nav .phone-ledger-label{display:inline;font-size:.72rem}
+ #ledger-nav .desktop-ledger-label{display:none}
+}
+
+.person-actions .encounter.has-meetup{border-color:#8ecead;color:#c6f4dd;background:#254d43}
+.meetup-options{border-top:1px solid #395653;margin-top:.65rem;padding-top:.6rem}
+.meetup-options p{font-size:.92rem;margin:0 0 .3rem}
+.meetup-options .encounter,.meetup-undo{min-height:44px}
+
+
+/* Keep management separate from the activity picker above it. */
+.friends-management{margin:.9rem 0 0}
+.friends-management[hidden],#logger[hidden]{display:none}
+.friends-management h3{font-size:1rem;margin:.55rem 0 .45rem}
+.friends-empty{grid-column:1/-1}
+.friends-body{padding:.3rem .7rem .65rem}
+.friends-heading{display:flex;align-items:center;justify-content:space-between;gap:.6rem;flex-wrap:wrap}
+.friends-heading button{min-height:44px}
+.friends-couples{margin-top:.75rem;border-top:1px solid var(--edge);padding-top:.6rem}
+.friends-couples h3{margin:0 0 .45rem}
+#couples-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,10rem),1fr));gap:.45rem}
+#couples-list>.muted{grid-column:1/-1}
+@media (min-width:285px) and (max-width:680px){#couples-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.couple-management-card{min-width:0;display:flex;gap:.32rem;align-items:center;flex-wrap:wrap;padding:.4rem .48rem;border:1px solid var(--edge);border-radius:6px}
+.couple-management-card .person-tile-name{flex:1;min-width:4rem}
+.couple-management-card .plain{min-height:44px;margin-left:auto;padding:.25rem}
+.couple-portraits{display:inline-flex;flex-direction:row;align-items:center;justify-content:center;gap:3px;max-width:100%}
+.couple-portraits .portrait{width:42px;height:42px;flex:none;background:#304155;border:1px solid #53677a;border-radius:3px}
+.people-grid .couple-tile{grid-column:span 2}
+.person-tile .couple-portraits{height:42px}
+#contact-editor{box-sizing:border-box;width:min(42rem,calc(100% - 1rem));max-width:none;max-height:calc(100dvh - 1rem);overflow:auto;overscroll-behavior:contain;padding:0;border:0;border-radius:6px;background:#15202c;color:inherit}
+#contact-editor::backdrop{background:rgba(8,13,21,.78)}
+#contact-editor #person-form{margin:0}
+
+#calendar-filters[hidden],#contribution-panel[hidden],#day-log-panel[hidden]{display:none!important}
+.profile-settings{margin:.1rem 0 .8rem;padding:0 0 .65rem;border-bottom:1px solid var(--edge)}
+.profile-settings label{display:inline-flex;align-items:center;gap:.5rem;min-height:44px}
+.profile-settings input{width:1.1rem;height:1.1rem;accent-color:var(--gold)}
+.profile-settings p{margin:.15rem 0 0}

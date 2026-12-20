@@ -16,6 +16,19 @@ function validState(s){
     if(!a||!idOk(a.id)||activities.has(a.id)||typeof a.name!=="string"||!a.name.trim()||a.name.length>60)return false;
     activities.add(a.id);
   }
+  if(Object.hasOwn(s,"couples")){
+    const pairs=s.couples;
+    if(!pairs||typeof pairs!=="object"||Array.isArray(pairs)||Object.keys(pairs).length>5000)return false;
+    const contacts=new Set(s.activities.filter(a=>a.group==="Social"||a.id.startsWith("contact-")||(a.portrait!==null&&typeof a.portrait==="object")).map(a=>a.id));
+    for(const [key,value] of Object.entries(pairs)){
+      const [a,b,extra]=key.split(":");
+      if(value!==true||extra!==undefined||!contacts.has(a)||!contacts.has(b)||a>=b)return false;
+    }
+  }
+  if(Object.hasOwn(s,"profileOptions")){
+    const options=s.profileOptions;
+    if(!options||typeof options!=="object"||Array.isArray(options)||Object.keys(options).length!==1||typeof options.companion!=="boolean")return false;
+  }
   const entries=new Set();
   for(const l of s.logs){
     if(!l||!idOk(l.id)||entries.has(l.id)||!activities.has(l.activity)||typeof l.day!=="string"||!/^\d{4}-\d\d-\d\d$/.test(l.day)||
@@ -42,12 +55,16 @@ async function journal(req,env,url){
   let body;
   try{body=JSON.parse(raw)}catch{return reply({error:"Invalid journal data."},400)}
   if(!Number.isSafeInteger(body?.revision)||body.revision<0||!validState(body.journal))return reply({error:"Invalid journal data."},400);
-  // An already-open tab from before the gallery can save its logs without wiping newer scene choices.
-  if(body.revision>0&&!Object.hasOwn(body.journal,"sceneOverrides")){
+  // Older clients can save logs without dropping fields they do not understand.
+  const missing=["sceneOverrides","couples","profileOptions"].filter(field=>!Object.hasOwn(body.journal,field));
+  if(body.revision>0&&missing.length){
     const prior=await env.DB.prepare("SELECT revision, payload FROM journal_sync WHERE owner_id = ?").bind(owner).first();
     if(prior?.revision===body.revision){
       const previous=JSON.parse(prior.payload);
-      if(Object.hasOwn(previous,"sceneOverrides"))body.journal.sceneOverrides=previous.sceneOverrides;
+      for(const field of missing)if(Object.hasOwn(previous,field)){
+        body.journal[field]=previous[field];
+        if(!validState(body.journal))delete body.journal[field];
+      }
     }
   }
   const payload=JSON.stringify(body.journal);

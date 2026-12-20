@@ -61,7 +61,7 @@ function normalizeJournal(d){
    if(existing)merged.set(existing.id,{...existing,group:"Personal",icon:"scissors"});
   }
  }
- return {activities:[...merged.values()].map(a=>isContact(a)?a:{...a,name:activityTitle(a.name)}),logs:d.logs,avatars:cleanAvatars(d.avatars),...(d.sceneOverrides?{sceneOverrides:cleanSceneOverrides(d.sceneOverrides,validDate)}:{})};
+ return {activities:[...merged.values()].map(a=>isContact(a)?a:{...a,name:activityTitle(a.name)}),logs:d.logs,avatars:cleanAvatars(d.avatars),...(d.sceneOverrides?{sceneOverrides:cleanSceneOverrides(d.sceneOverrides,validDate)}:{}),...(d.couples?{couples:cleanCouples(d.couples,[...merged.values()])}:{}),...(typeof d.profileOptions?.companion==="boolean"?{profileOptions:{companion:d.profileOptions.companion}}:{})};
 }
 try{
  const raw=localStorage.getItem(key+"-synced-v1")||localStorage.getItem(key);
@@ -70,11 +70,11 @@ try{
 }catch{notice("Browser storage could not be opened. Back up any new entries before leaving.");}
 function notice(msg){$("message").textContent=msg}
 let journalSync;
-function persist(next,msg){
+function persist(next,msg,refresh=true){
  const previous=data;data=next;
  if(journalSync?.active())journalSync.change(previous,next,msg);
  else try{localStorage.setItem(key,JSON.stringify(next));notice(msg)}catch{notice("Change is visible but could not be saved in this browser. Export a backup before leaving.");}
- render();
+ if(refresh)render();
 }
 function button(text,cls,fn){const b=el("button",text,cls);b.type="button";b.onclick=fn;return b}
 function range(){const t=now(), sun=plus(t,-t.getDay()-period*371);return [plus(sun,-364),plus(sun,6)]}
@@ -111,8 +111,8 @@ function updateChoices(){
  a.replaceChildren(...[{id:"",name:category==="Social"?"Everyone":category==="Mood"?"All moods":"All activities"},...available].map(item=>optionTile({
   id:item.id,label:item.name,art:item.id?entrySprite(item):sprite24(categoryIcons[category]),active:filter===item.id,run:()=>{filter=item.id;updateChoices();render();}
  })));
- if(category==="Social"&&!available.length)a.append(el("p","Add a person in Social to see their calendar.","muted picker-empty"));
- who.replaceChildren(...["both","me","companion"].map(id=>optionTile({
+ if(category==="Social"&&!available.length)a.append(el("p","Add someone in Friends to see their calendar.","muted picker-empty"));
+ who.replaceChildren(...(companionEnabled(data)?["both","me","companion"]:[]).map(id=>optionTile({
   id,label:id==="both"?"Both":profiles[id].name,art:id==="both"?bothPortraits():profileBadge(id),active:calendarPerson===id,run:()=>{calendarPerson=id;updateChoices();render();}
  })));
  const recap=$("filter-recap");
@@ -126,14 +126,20 @@ function bothPortraits(){
 }
 
 function ledger(view){
- ledgerView=view;category=view==="social"?"Social":"";filter="";
+ ledgerView=view;category=view==="social"?"Social":"";filter="";socialSelection="";meetupPicker="";
  $("daily-tab").setAttribute("aria-pressed",String(view==="daily"));
  $("social-tab").setAttribute("aria-pressed",String(view==="social"));
+ $("friends-tab").setAttribute("aria-pressed",String(view==="friends"));
+ for(const pane of ["logger","calendar-filters","contribution-panel","day-log-panel"])$(pane).hidden=view==="friends";
+ $("friends-panel").hidden=view!=="friends";
  $("daily-panel").hidden=view!=="daily";$("social-panel").hidden=view!=="social";
  updateChoices();render();
 }
 $("daily-tab").onclick=()=>ledger("daily");
 $("social-tab").onclick=()=>ledger("social");
+$("friends-tab").onclick=()=>ledger("friends");
+let meetupPicker="";
+const encounterIcons={person:"ranger",phone:"radio",game:"pad"};
 let portraitDraft=cleanPortrait(), portraitReturn=null;
 const portraitGroups=[["Head",["shape","skin"],true],["Face",["beard","beardColor","glasses","frameColor"]],["Hair",["hair","hairColor"]],["Hat",["hat","hatColor"]],["Shirt",["shirt","shirtColor"]]];
 const portraitControls={};
@@ -181,6 +187,7 @@ function startPerson(contact,profileId=null,returnTarget=document.activeElement)
  portraitDraft=cleanPortrait(profileId?(data.avatars[profileId]||avatarStarters[profileId]):contact?.portrait);
  for(const group of $("portrait-fields").children)group.open=group.dataset.group==="Head";
  f.hidden=false;updatePortrait();
+ if(!profileId)$("contact-editor").showModal();
  // Leave the keyboard closed when the editor is opened on a touch device.
  const showHeading=profileId||matchMedia("(pointer: coarse)").matches;
  (showHeading?$("person-form-title"):$("person-name")).focus({preventScroll:true});
@@ -188,6 +195,7 @@ function startPerson(contact,profileId=null,returnTarget=document.activeElement)
 function endPortrait(){
  const id=editingProfile;
  editingPerson=null;editingProfile=null;$("person-form").hidden=true;
+ if($("contact-editor").open)$("contact-editor").close();
  if(id)$("profile-nav").querySelector('[data-edit-avatar="'+id+'"]')?.focus();
  else if(portraitReturn?.isConnected)portraitReturn.focus();
  else if(socialSelection)$("people-list").querySelector(".person-tile[aria-expanded=true]")?.focus();
@@ -196,6 +204,7 @@ function endPortrait(){
 }
 $("add-person").onclick=e=>startPerson(null,null,e.currentTarget);
 $("cancel-person").onclick=endPortrait;
+$("contact-editor").addEventListener("cancel",e=>{e.preventDefault();endPortrait();});
 $("person-form").onsubmit=e=>{
  e.preventDefault();
  if(editingProfile){
@@ -210,7 +219,7 @@ $("person-form").onsubmit=e=>{
  const contact={id:previous||"contact-"+uid(),name,group:"Social",portrait:cleanPortrait(portraitDraft)};
  const activities=previous?data.activities.map(a=>a.id===previous?contact:a):[...data.activities,contact];
  socialSelection=contact.id;
- persist({...data,activities},previous?"Updated "+name+"'s portrait.":"Added "+name+" to Social.");
+ persist({...data,activities},previous?"Updated "+name+"'s portrait.":"Added "+name+" to Friends.");
  updateChoices();endPortrait();
 };
 function placePersonActions(grid){
@@ -231,58 +240,214 @@ new ResizeObserver(([entry])=>{
  const grid=$("people-list").querySelector(".people-grid");
  if(grid)placePersonActions(grid);
 }).observe($("people-list"));
+function coupleKey(a,b){
+ return typeof a==="string"&&typeof b==="string"&&a!==b&&/^[\w-]{1,100}$/.test(a)&&/^[\w-]{1,100}$/.test(b)?[a,b].sort().join(":"):null;
+}
+function cleanCouples(raw,activities,remap){
+ if(!raw||typeof raw!=="object"||Array.isArray(raw))return {};
+ const friends=new Set(activities.filter(isContact).map(a=>a.id));
+ const result={};let count=0;
+ for(const [key,value] of Object.entries(raw)){
+  if(count>=5000)break;
+  const [a,b,extra]=key.split(":");
+  if(value!==true||extra!==undefined||coupleKey(a,b)!==key)continue;
+  const first=remap?remap.get(a):a, second=remap?remap.get(b):b;
+  const normalized=coupleKey(first,second);
+  if(normalized&&friends.has(first)&&friends.has(second)&&!Object.hasOwn(result,normalized)){result[normalized]=true;count++;}
+ }
+ return result;
+}
+let couplesRenderStamp="";
+function renderCouples(people){
+ const first=$("couple-first"),second=$("couple-second"),list=$("couples-list"),form=$("couples-form"),status=$("couples-status");
+ const pairs=cleanCouples(data.couples,people);
+ const stamp=JSON.stringify([people.map(p=>[p.id,p.name]),pairs]);
+ if(stamp===couplesRenderStamp)return;
+ couplesRenderStamp=stamp;
+ const names=new Map(people.map(p=>[p.id,p.name]));
+ const contacts=new Map(people.map(p=>[p.id,p]));
+ const byName=(a,b)=>names.get(a).localeCompare(names.get(b));
+ const choices=people.map(p=>[p.id,p.name]);
+ for(const picker of [first,second]){
+  const old=picker.value;
+  picker.replaceChildren(option("","Choose a friend"),...choices.map(([value,label])=>option(value,label)));
+  if(names.has(old))picker.value=old;
+ }
+ const focused=list.contains(document.activeElement);
+ list.replaceChildren();
+ const rows=Object.keys(pairs).map(key=>({key,ids:key.split(":").sort(byName)})).sort((a,b)=>byName(a.ids[0],b.ids[0])||byName(a.ids[1],b.ids[1]));
+ for(const {key,ids} of rows){
+  const row=el("div",null,"couple-management-card");
+  const label=ids.map(id=>names.get(id)).join(" & ");
+  const unlink=button("Unlink","plain",()=>{
+   const next=cleanCouples(data.couples,data.activities);delete next[key];
+   persist({...data,couples:next},"Unlinked "+label+".");
+   status.textContent="Unlinked "+label+". Their histories are unchanged.";
+  });
+  unlink.setAttribute("aria-label","Unlink "+label);
+  row.append(couplePortraits(ids.map(id=>contacts.get(id))),el("span",label,"person-tile-name"),unlink);list.append(row);
+ }
+ if(!rows.length)list.append(el("p",people.length<2?"Add at least two friends to create a couple.":"No couples linked yet.","muted"));
+ form.hidden=people.length<2;
+ if(focused&&!form.hidden)first.focus({preventScroll:true});
+ form.onsubmit=event=>{
+  event.preventDefault();
+  const key=coupleKey(first.value,second.value);
+  if(!key||!names.has(first.value)||!names.has(second.value)){status.textContent="Choose two different friends.";return;}
+  const next=cleanCouples(data.couples,data.activities);
+  if(Object.hasOwn(next,key)){status.textContent="These friends are already linked.";return;}
+  if(Object.keys(next).length>=5000){status.textContent="The journal has reached its couple limit.";return;}
+  const label=[first.value,second.value].map(id=>names.get(id)).join(" & ");
+  next[key]=true;
+  first.value="";second.value="";
+  persist({...data,couples:next},"Linked "+label+".");
+  status.textContent="Linked "+label+". Their histories are unchanged.";
+ };
+}
+function couplePortraits(members){
+ const portraits=el("span",null,"couple-portraits");portraits.setAttribute("aria-hidden","true");
+ portraits.append(...members.map(member=>personPortrait(member.portrait)));
+ return portraits;
+}
+function renderFriends(){
+ const people=data.activities.filter(isContact).sort((a,b)=>a.name.localeCompare(b.name));
+ const list=$("friends-list");
+ const focus=list.contains(document.activeElement)?document.activeElement.dataset.friendEdit:"";
+ list.replaceChildren(...people.map(person=>{
+  const edit=button(null,"person-tile",e=>startPerson(person,null,e.currentTarget));
+  edit.dataset.friendEdit=person.id;edit.setAttribute("aria-label","Edit "+person.name);
+  edit.append(personPortrait(person.portrait),el("span",person.name,"person-tile-name"));
+  return edit;
+ }));
+ if(!people.length)list.append(el("p","No friends yet. Add a friend to create their portrait.","muted friends-empty"));
+ if(focus)[...list.children].find(tile=>tile.dataset.friendEdit===focus)?.focus({preventScroll:true});
+ renderCouples(people);
+}
 function renderPeople(entries){
  const list=$("people-list");
  const people=data.activities.filter(isContact).sort((a,b)=>a.name.localeCompare(b.name));
  const active=document.activeElement;
  const focused=list.contains(active)?active.dataset.socialFocus:null;
  list.replaceChildren();
- if(!people.length){socialSelection="";list.append(el("p","No one added yet. Create a portrait to start logging time together.","empty"));return;}
- const contact=people.find(p=>p.id===socialSelection);
+ if(!people.length){socialSelection="";list.append(el("p","No friends added yet. Use Friends to create a portrait.","empty"));return;}
+ const peopleById=new Map(people.map(p=>[p.id,p]));
+ const pairs=Object.keys(cleanCouples(data.couples,people)).map(key=>{
+  const members=key.split(":").map(id=>peopleById.get(id)).sort((a,b)=>a.name.localeCompare(b.name));
+  return {id:key,members,name:members.map(p=>p.name).join(" & ")};
+ });
+ const targets=[...people,...pairs];
+ const contact=targets.find(p=>p.id===socialSelection);
  if(!contact)socialSelection="";
  const grid=el("div",null,"people-grid");
- grid.setAttribute("role","group");grid.setAttribute("aria-label","Choose a person");
+ grid.setAttribute("role","group");grid.setAttribute("aria-label","Choose a friend or couple");
  const actor=person,mine=entries.filter(x=>personOf(x)===actor);
- for(const p of people){
+ for(const p of targets){
   const open=p.id===socialSelection;
   const tile=button(null,"person-tile",()=>{
-   socialSelection=open?"":p.id;
+   socialSelection=open?"":p.id;meetupPicker="";
    renderPeople(entries);
    [...list.querySelectorAll(".person-tile")].find(btn=>btn.dataset.contact===p.id)?.focus({preventScroll:true});
   });
+  tile.classList.toggle("couple-tile",Boolean(p.members));
   tile.dataset.contact=p.id;tile.dataset.socialFocus="tile:"+p.id;
   tile.setAttribute("aria-expanded",String(open));
   if(open)tile.setAttribute("aria-controls","person-actions");
-  tile.append(personPortrait(p.portrait),el("span",p.name,"person-tile-name"));
+  tile.append(p.members?couplePortraits(p.members):personPortrait(p.portrait),el("span",p.name,"person-tile-name"));
   grid.append(tile);
  }
  list.append(grid);
  if(contact){
+  const members=contact.members||[contact];
+  const memberEntries=mode=>members.map(member=>mine.find(x=>x.activity===member.id&&x.mode===mode));
   const panel=el("section",null,"contact-card person-actions");panel.id="person-actions";
   panel.setAttribute("aria-labelledby","person-actions-title");
   const title=el("h3",contact.name);title.id="person-actions-title";
   const head=el("div",null,"contact-head");
   const calendar=button("Calendar","plain",()=>{filter=contact.id;updateChoices();render();$("calendar-filter-summary").focus();});
   calendar.setAttribute("aria-label","View calendar for "+contact.name);calendar.dataset.socialFocus="calendar:"+contact.id;
-  const edit=button("Edit","plain",e=>startPerson(contact,null,e.currentTarget));edit.setAttribute("aria-label","Edit "+contact.name);edit.dataset.socialFocus="edit:"+contact.id;
-  head.append(title,calendar,edit);
+  head.append(title);if(!contact.members)head.append(calendar);
   const modes=el("div",null,"encounter-modes");modes.setAttribute("role","group");modes.setAttribute("aria-label","Log time together");
   for(const [mode,label] of Object.entries(encounters)){
-   const existing=mine.find(x=>x.activity===contact.id&&x.mode===mode);
+   const matched=memberEntries(mode),existing=contact.members?matched.every(Boolean):matched[0];
+   const count=mode==="person"&&existing&&!contact.members?meetupTypesFor(existing).length:0;
+   const summary=count>1?label+" · "+count+" activities":mode==="person"&&existing&&!contact.members?encounterLabel(existing):label;
    const b=button(null,"encounter",()=>{
-    if(existing)persist({...data,logs:data.logs.filter(x=>x!==existing)},"Undid "+label.toLowerCase()+" with "+contact.name+".");
-    else persist({...data,logs:[...data.logs,{id:uid(),activity:contact.id,person:actor,day:selected,mode}]},"Logged "+label.toLowerCase()+" with "+contact.name+".");
+    if(mode==="person"){
+     meetupPicker=meetupPicker===contact.id?"":contact.id;
+     renderPeople(entries);
+     return;
+    }
+    meetupPicker="";
+    if(existing&&contact.members)return;
+    if(existing)persist({...data,logs:data.logs.filter(x=>!matched.includes(x))},"Undid "+label.toLowerCase()+" with "+contact.name+".");
+    else persist({...data,logs:[...data.logs,...members.flatMap((member,i)=>matched[i]?[]:[{id:uid(),activity:member.id,person:actor,day:selected,mode}])]},"Logged "+label.toLowerCase()+" with "+contact.name+".");
    });
+   if(contact.members&&existing&&mode!=="person")b.disabled=true;
    b.dataset.socialFocus="mode:"+contact.id+":"+mode;b.setAttribute("aria-pressed",String(!!existing));
-   b.setAttribute("aria-label",label+" with "+contact.name);b.append(sprite24({person:"ranger",phone:"radio",game:"pad"}[mode]),el("span",label));modes.append(b);
+   if(mode==="person"){
+    b.removeAttribute("aria-pressed");
+    b.setAttribute("aria-expanded",String(meetupPicker===contact.id));
+    if(meetupPicker===contact.id)b.setAttribute("aria-controls","meetup-options");
+    b.classList.toggle("has-meetup",!!existing);
+   }
+   b.setAttribute("aria-label",(mode==="person"&&existing&&!contact.members?encounterLabel(existing):label)+" with "+contact.name);b.append(sprite24(encounterIcons[mode]),el("span",summary));modes.append(b);
   }
-  panel.append(head,modes);grid.append(panel);placePersonActions(grid);
+  panel.append(head,modes);
+  if(meetupPicker===contact.id){
+   const matched=memberEntries("person"),existing=matched.every(Boolean);
+   const options=el("div",null,"meetup-options");options.id="meetup-options";options.setAttribute("role","group");options.setAttribute("aria-labelledby","meetup-options-title");
+   const heading=el("p","What did you do? Pick as many as you like.");heading.id="meetup-options-title";
+   const picked=existing?meetupTypesFor(matched[0]).filter(type=>matched.every(entry=>meetupTypesFor(entry).includes(type))):[];
+   const plain=existing&&matched.every(entry=>!meetupTypesFor(entry).length);
+   const choices=el("div",null,"encounter-modes");
+   for(const [type,label] of [...Object.entries(meetupTypes),["","Just met up"]]){
+    const choice=button(label,"encounter",()=>{
+     if(!type&&plain)return;
+     const replacements=new Map(),additions=[];
+     members.forEach((member,i)=>{
+      const old=matched[i], previous=old?meetupTypesFor(old):[];
+      if(!type&&contact.members&&old)return;
+      const types=!type?[]:picked.includes(type)?previous.filter(x=>x!==type):[...new Set([...previous,type])];
+      const entry={...(old||{id:uid(),activity:member.id,person:actor,day:selected,mode:"person"})};
+      delete entry.meetup;
+      if(types.length)entry.meetups=Object.keys(meetupTypes).filter(x=>types.includes(x));else delete entry.meetups;
+      if(old)replacements.set(old,entry);else additions.push(entry);
+     });
+     if(!additions.length&&!replacements.size)return;
+     const logs=[...data.logs.map(x=>replacements.get(x)||x),...additions];
+     persist({...data,logs},"Saved "+encounterLabel(additions[0]||replacements.values().next().value).toLowerCase()+" with "+contact.name+".");
+    });
+    choice.dataset.socialFocus="meetup:"+contact.id+":"+type;
+    choice.setAttribute("aria-pressed",String(type?picked.includes(type):plain));
+    choices.append(choice);
+   }
+   if(existing&&!contact.members){
+    const undo=button("Undo in-person entry","plain meetup-undo",()=>{
+     meetupPicker="";
+     persist({...data,logs:data.logs.filter(x=>!matched.includes(x))},"Undid in-person entry with "+contact.name+".");
+     [...list.querySelectorAll("[data-social-focus]")].find(b=>b.dataset.socialFocus==="mode:"+contact.id+":person")?.focus({preventScroll:true});
+    });
+    choices.append(undo);
+   }
+   options.append(heading,choices);panel.append(options);
+  }
+  grid.append(panel);placePersonActions(grid);
  }
  if(focused)[...list.querySelectorAll("[data-social-focus]")].find(b=>b.dataset.socialFocus===focused)?.focus({preventScroll:true});
 }
 
+function companionEnabled(state){
+ return state.profileOptions?.companion ?? (Object.hasOwn(state.avatars||{},"companion")
+  || state.logs.some(l=>l.person==="companion")
+  || Object.keys(state.sceneOverrides||{}).some(key=>key.startsWith("companion:")));
+}
 function updateProfiles(){
- $("profile-nav").replaceChildren(...Object.entries(profiles).map(([id,p])=>{
+ const enabled=companionEnabled(data);
+ $("companion-toggle").checked=enabled;
+ $("calendar-profile-section").hidden=!enabled;
+ if(!enabled){person="me";calendarPerson="me";}
+
+ $("profile-nav").replaceChildren(...Object.entries(profiles).filter(([id])=>id==="me"||enabled).map(([id,p])=>{
   const card=el("div",null,"profile-control");
   const b=button(null,"profile "+id,()=>{person=id;try{localStorage.setItem(key+"-profile",id)}catch{}updateProfiles();render();$("profile-nav").querySelector("[aria-pressed=true]")?.focus();});
   b.append(profileBadge(id),el("span",p.name));b.setAttribute("aria-pressed",String(person===id));
@@ -292,6 +457,13 @@ function updateProfiles(){
   card.append(b,edit);return card;
  }));
 }
+$("companion-toggle").onchange=e=>{
+ const enabled=e.target.checked;
+ if(!enabled&&editingProfile==="companion")endPortrait();
+ if(enabled)calendarPerson="both";
+ persist({...data,profileOptions:{companion:enabled}},enabled?"Second profile enabled.":"Second profile hidden. Its history is unchanged.",false);
+ updateProfiles();updateChoices();render();
+};
 function personLegend(target,id){
  const info=profiles[id], badge=el("span",null,"person-key "+id);
  badge.append(profileSprite(id),el("span",info.name));target.append(badge);
@@ -416,6 +588,7 @@ function render(){
  $("day-label").textContent=human(parse(selected));
  const todays=data.logs.filter(x=>x.day===selected);
  if(ledgerView==="social")renderPeople(todays);
+ if(ledgerView==="friends")renderFriends();
  const mine=todays.filter(x=>personOf(x)===person), index=new Map();
  const overridden=Boolean(data.sceneOverrides?.[sceneOverrideKey(selected,person)]);
  sceneTrigger.dataset.locked=String(overridden);
@@ -456,7 +629,7 @@ function render(){
    const b=button("Remove","remove plain",()=>persist({...data,logs:data.logs.filter(x=>x!==item)},"Removed one "+name+" entry for "+profiles[id].name+"."));
    b.setAttribute("aria-label","Remove one "+name+" entry for "+profiles[id].name);
    const details=el("span",null,"name entry-name");
-   details.append(entrySprite(activity),el("span",isContact(activity)&&Object.hasOwn(encounters,item.mode)?name+" · "+encounters[item.mode]:name));
+   details.append(entrySprite(activity),el("span",isContact(activity)&&Object.hasOwn(encounters,item.mode)?name+" · "+encounterLabel(item):name));
    personLegend(details,id);
    li.append(details,b);return li;
  }));
@@ -506,8 +679,8 @@ $("backup-file").onchange=async e=>{
    remap.set(a.id,id);
   }
   const logs=new Map(data.logs.map(x=>[x.id,x]));
-  for(const x of backup.logs){const activity=remap.get(x.activity);if(!activity)throw Error();if(!logs.has(x.id))logs.set(x.id,{id:x.id,activity,day:x.day,person:personOf(x),...(Object.hasOwn(encounters,x.mode)&&isContact(activities.get(activity))?{mode:x.mode}:{})});}
-  const n=logs.size-data.logs.length;persist(normalizeJournal({activities:[...activities.values()],logs:[...logs.values()],avatars:{...cleanAvatars(backup.avatars),...data.avatars},sceneOverrides:{...cleanSceneOverrides(backup.sceneOverrides,validDate),...data.sceneOverrides}}),"Backup merged: "+n+(n===1?" new entry.":" new entries."));updateProfiles();updateChoices();
+  for(const x of backup.logs){const activity=remap.get(x.activity);if(!activity)throw Error();if(!logs.has(x.id))logs.set(x.id,{id:x.id,activity,day:x.day,person:personOf(x),...(Object.hasOwn(encounters,x.mode)&&isContact(activities.get(activity))?{mode:x.mode,...(meetupTypesFor(x).length?{meetups:meetupTypesFor(x)}:{})}:{})});}
+  const n=logs.size-data.logs.length;persist(normalizeJournal({activities:[...activities.values()],logs:[...logs.values()],avatars:{...cleanAvatars(backup.avatars),...data.avatars},sceneOverrides:{...cleanSceneOverrides(backup.sceneOverrides,validDate),...data.sceneOverrides},couples:{...cleanCouples(backup.couples,[...activities.values()],remap),...data.couples},profileOptions:{...backup.profileOptions,...data.profileOptions}}),"Backup merged: "+n+(n===1?" new entry.":" new entries."));updateProfiles();updateChoices();
  }catch{notice("Couldn’t import that file. Choose a Bit Journal JSON backup.");}
 };
 updateProfiles();updateChoices();render();
@@ -520,9 +693,10 @@ window.addEventListener("storage",event=>{
  if(journalSync.active()||event.key!==key||!event.newValue)return;
  try{
   const saved=JSON.parse(event.newValue);
-  const avatars=cleanAvatars(saved.avatars),sceneOverrides=cleanSceneOverrides(saved.sceneOverrides,validDate);
-  if(JSON.stringify(avatars)===JSON.stringify(data.avatars)&&JSON.stringify(sceneOverrides)===JSON.stringify(data.sceneOverrides||{}))return;
-  data={...data,avatars,sceneOverrides};
+  if(!Array.isArray(saved?.activities)||!Array.isArray(saved?.logs))return;
+  const next=normalizeJournal(saved);
+  if(JSON.stringify(data)===JSON.stringify(next))return;
+  data=next;
   updateProfiles();updateChoices();render();
  }catch{}
 });

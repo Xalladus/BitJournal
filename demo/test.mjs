@@ -26,6 +26,7 @@ test('importer accepts every record, preserves portraits and scenes, and is idem
  // Run the actual importer body, with UI/persistence replaced by an isolated in-memory journal.
  const inventory=readFileSync(resolve(dist,'inventory.js'),'utf8'),social=readFileSync(resolve(dist,'social.js'),'utf8'),scenes=readFileSync(resolve(dist,'daily-scenes.js'),'utf8');
  const normalize=source.slice(source.indexOf('function normalizeJournal('),source.indexOf('\ntry{\n const raw='));
+ const couples=source.slice(source.indexOf('function coupleKey('),source.indexOf('let couplesRenderStamp='));
  const sandbox=vm.createContext({backup:JSON.parse(JSON.stringify(backup)),assert});
  vm.runInContext(inventory+'\n'+social+'\n'+scenes+`\n
  const fmt=d=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');
@@ -38,7 +39,7 @@ test('importer accepts every record, preserves portraits and scenes, and is idem
  let messages=[];
  const persist=(next,msg)=>{data=next;messages.push(msg)};
  const notice=msg=>messages.push(msg),updateProfiles=()=>{},updateChoices=()=>{};
- `+normalize+`\n globalThis.runImport=async()=>{const e={target:{files:[{size:1000000,text:async()=>JSON.stringify(backup)}],value:'fixture'}};${importer}};
+ `+normalize+couples+`\n globalThis.runImport=async()=>{const e={target:{files:[{size:1000000,text:async()=>JSON.stringify(backup)}],value:'fixture'}};${importer}};
  globalThis.getResult=()=>({data,messages});`,sandbox);
  await sandbox.runImport();let {data,messages}=sandbox.getResult();
  assert(!messages.some(s=>s.includes('Couldn’t import')),messages.join('; '));

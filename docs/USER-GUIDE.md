@@ -6,7 +6,7 @@ Choose the logging profile and date, expand a category, and tap its activity ico
 
 ## People
 
-In Social, create a named contact and customize the portrait. Select their face to reveal In Person, Phone, and Online interactions, their calendar, and Edit. Contacts do not receive invitations and cannot sign in just because you created them.
+In Friends, create a named contact and customize the portrait. In Social, select their face to reveal In Person, Phone, and Online interactions and their calendar. Contacts do not receive invitations and cannot sign in just because you created them.
 
 ## Calendar
 
@@ -21,3 +21,12 @@ Use the small landscape-outline square at the upper-right of the banner to open 
 ## Backups and sync
 
 Open **Data and backups** for sync status, retry, export, and import. An unavailable sync message is not a successful cloud save. Export before changing storage or moving to a new installation. Read [Data and privacy](DATA-AND-PRIVACY.md) before importing: it merges, not replaces.
+
+
+## Friends, couples, and logging profiles
+
+Use **Friends** to create or edit portraits. Select two different friends under **Couples** to link them. In **Social**, select either person or choose the couple tile to log time with both at once. Each person keeps their own history. Unlinking a couple does not remove any entries.
+
+For an in-person meetup, you can select multiple activities or choose **Just met up**. Phone and Online do not require an activity.
+
+A new journal starts with **Me** only. In **Friends → Logging profiles**, enable the optional second profile if you want another person’s entries tracked separately. Hiding it keeps its entries and portrait. Existing journals with second-profile history still show both by default unless you turn the second profile off. A logging profile is not a separate sign-in or a sharing permission.
